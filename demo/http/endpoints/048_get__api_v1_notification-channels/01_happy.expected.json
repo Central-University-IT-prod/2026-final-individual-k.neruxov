@@ -1,0 +1,113 @@
+{
+  "content": [
+    {
+      "id": "<uuid>",
+      "name": "telegram-main-264427863",
+      "channelType": "TELEGRAM",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874639-telegram",
+      "channelType": "TELEGRAM",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874639-slack",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874681-telegram",
+      "channelType": "TELEGRAM",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874681-slack",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874732-telegram",
+      "channelType": "TELEGRAM",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874732-slack",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874782-telegram",
+      "channelType": "TELEGRAM",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874782-slack",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "channel-main-6d31978f",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "channel-delete-6d31978f",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "channel-main-395c2740",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    },
+    {
+      "id": "<uuid>",
+      "name": "channel-delete-395c2740",
+      "channelType": "SLACK",
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>"
+    }
+  ],
+  "page": 0,
+  "totalElements": 13,
+  "totalPages": 1,
+  "size": 20,
+  "hasNext": false
+}

@@ -1,0 +1,4 @@
+{
+  "message": "Message not readable: JSON parse error: Instantiation of [simple type, class xyz.neruxov.abtest.api.model.DecideRequest] value failed for JSON property flagKeys due to missing (therefore NULL) value for creator parameter flagKeys which is a non-nullable type",
+  "httpCode": 400
+}

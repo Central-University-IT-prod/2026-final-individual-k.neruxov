@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3-experiment-variants
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: experiment_variants
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_experiment_variants_experiment_id
+                    references: experiments(id)
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: value
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: weight
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_control
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: experiment_variants
+            indexName: idx_experiment_variants_experiment_id
+            columns:
+              - column:
+                  name: experiment_id
+        - addUniqueConstraint:
+            tableName: experiment_variants
+            constraintName: uq_experiment_variants_experiment_name
+            columnNames: experiment_id, name

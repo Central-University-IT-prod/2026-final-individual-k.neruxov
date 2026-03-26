@@ -1,0 +1,8 @@
+{
+  "id": "<uuid>",
+  "name": "channel-create-395c2740",
+  "channelType": "SLACK",
+  "enabled": true,
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>"
+}

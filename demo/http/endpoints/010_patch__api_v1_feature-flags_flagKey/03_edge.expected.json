@@ -1,0 +1,4 @@
+{
+  "message": "Default value type does not match existing feature flag type",
+  "httpCode": 409
+}

@@ -1,0 +1,20 @@
+{
+  "id": "<uuid>",
+  "name": "rule-create-395c2740",
+  "triggerEvents": [
+    "EXPERIMENT_STARTED"
+  ],
+  "channelIds": [
+    "<uuid>"
+  ],
+  "enabled": true,
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "experimentId": null,
+  "flagKey": null,
+  "ownerUserId": null,
+  "metricKeys": null,
+  "rateLimitSeconds": 0,
+  "groupingWindowSeconds": 0,
+  "messageTemplate": null
+}

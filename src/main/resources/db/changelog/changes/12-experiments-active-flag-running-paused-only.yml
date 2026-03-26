@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 12-experiments-active-flag-running-paused-only
+      author: Neruxov
+      changes:
+        - sql:
+            sql: |
+              DROP INDEX IF EXISTS uq_experiments_active_flag_key;
+              CREATE UNIQUE INDEX IF NOT EXISTS uq_experiments_active_flag_key
+              ON experiments (lower(flag_key))
+              WHERE status IN ('RUNNING', 'PAUSED');

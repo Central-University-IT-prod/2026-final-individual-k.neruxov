@@ -1,0 +1,12 @@
+{
+  "id": "<uuid>",
+  "key": "demo.evt.main.395c2740",
+  "name": "patched evt",
+  "eventKind": "BUSINESS",
+  "status": "ACTIVE",
+  "requiresExposure": false,
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "description": null,
+  "requiredFields": []
+}

@@ -1,0 +1,131 @@
+databaseChangeLog:
+  - changeSet:
+      id: 22-notification-rules
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: notification_rules
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: enabled
+                  type: BOOLEAN
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: true
+              - column:
+                  name: flag_key
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: owner_user_id
+                  type: UUID
+                  constraints:
+                    nullable: true
+              - column:
+                  name: rate_limit_seconds
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: grouping_window_seconds
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: message_template
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: notification_rule_triggers
+            columns:
+              - column:
+                  name: rule_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_notification_rule_triggers_rule_id
+                    references: notification_rules(id)
+                    deleteCascade: true
+              - column:
+                  name: trigger_event
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: notification_rule_triggers
+            columnNames: rule_id, trigger_event
+            constraintName: uq_notification_rule_triggers_rule_event
+        - createTable:
+            tableName: notification_rule_channels
+            columns:
+              - column:
+                  name: rule_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_notification_rule_channels_rule_id
+                    references: notification_rules(id)
+                    deleteCascade: true
+              - column:
+                  name: channel_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_notification_rule_channels_channel_id
+                    references: notification_channels(id)
+        - addUniqueConstraint:
+            tableName: notification_rule_channels
+            columnNames: rule_id, channel_id
+            constraintName: uq_notification_rule_channels_rule_channel
+        - createTable:
+            tableName: notification_rule_metric_keys
+            columns:
+              - column:
+                  name: rule_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_notification_rule_metric_keys_rule_id
+                    references: notification_rules(id)
+                    deleteCascade: true
+              - column:
+                  name: metric_key
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: notification_rule_metric_keys
+            columnNames: rule_id, metric_key
+            constraintName: uq_notification_rule_metric_keys_rule_metric

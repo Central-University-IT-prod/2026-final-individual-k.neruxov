@@ -1,0 +1,85 @@
+# Файл взят из темплейта команды Хорошо.
+
+spring:
+  application:
+    name: AbTestBackend
+  docker:
+    compose:
+      file: dev-compose.yml
+      lifecycle-management: start_only
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yml
+#    enabled: false
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
+    url: ${POSTGRES_JDBC_URL}
+  jpa:
+    hibernate:
+      ddl-auto: none
+  #    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+jwt:
+  secret: ${JWT_SECRET:changeme-dev-secret-minimum-32-characters-required-for-hmac-sha256-algorithm}
+  access-token-expiration: 604800000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus
+
+springdoc:
+  paths-to-match: /api/**
+  api-docs:
+    path: /docs/v3
+  swagger-ui:
+    path: /docs/
+
+server:
+  port: ${SERVER_PORT:80}
+
+abtest:
+  decide-cache:
+    enabled: ${DECIDE_CACHE_ENABLED:true}
+    ttl-seconds: ${DECIDE_CACHE_TTL_SECONDS:300}
+    flags-max-size: ${DECIDE_FLAGS_CACHE_MAX_SIZE:50000}
+    experiments-max-size: ${DECIDE_EXPERIMENTS_CACHE_MAX_SIZE:50000}
+    variants-max-size: ${DECIDE_VARIANTS_CACHE_MAX_SIZE:100000}
+  auth-cache:
+    ttl-seconds: ${AUTH_CACHE_TTL_SECONDS:300}
+    users-max-size: ${AUTH_USERS_CACHE_MAX_SIZE:50000}
+  event-type-cache:
+    ttl-seconds: ${EVENT_TYPE_CACHE_TTL_SECONDS:300}
+    max-size: ${EVENT_TYPE_CACHE_MAX_SIZE:10000}
+  guardrails:
+    check-interval-ms: ${GUARDRAILS_CHECK_INTERVAL_MS:30000}
+  notifications:
+    grouping-flush-interval-ms: ${NOTIFICATIONS_GROUPING_FLUSH_INTERVAL_MS:10000}
+    high-rejection-rate-threshold: ${NOTIFICATIONS_HIGH_REJECTION_RATE_THRESHOLD:0.1}
+    high-rejection-rate-rate-limit-seconds: ${NOTIFICATIONS_HIGH_REJECTION_RATE_RATE_LIMIT_SECONDS:300}
+  seed-admin:
+    enabled: ${SEED_ADMIN_ENABLED:true}
+    email: ${SEED_ADMIN_EMAIL:user@example.com}
+    password: ${SEED_ADMIN_PASSWORD:lotty_rules123}
+    display-name: ${SEED_ADMIN_DISPLAY_NAME:Lotty the Admin}
+  rate-limit:
+    decide-rpm: ${RATE_LIMIT_DECIDE_RPM:1000}
+    events-rpm: ${RATE_LIMIT_EVENTS_RPM:500}
+    decide-max-flags: ${RATE_LIMIT_DECIDE_MAX_FLAGS:100}
+    events-max-batch-size: ${RATE_LIMIT_EVENTS_MAX_BATCH_SIZE:1000}
+  retention:
+    cleanup-interval-ms: ${RETENTION_CLEANUP_INTERVAL_MS:3600000}
+    events-days: ${RETENTION_EVENTS_DAYS:400}
+    event-ingest-batch-stats-days: ${RETENTION_EVENT_INGEST_BATCH_STATS_DAYS:400}
+    notifications-days: ${RETENTION_NOTIFICATIONS_DAYS:90}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} level=%p logger=%logger{36} thread=%thread msg=%msg %kvp%n%wEx"

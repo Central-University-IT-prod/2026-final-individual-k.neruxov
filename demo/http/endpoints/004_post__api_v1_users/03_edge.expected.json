@@ -1,0 +1,4 @@
+{
+  "message": "User with this email already exists",
+  "httpCode": 409
+}

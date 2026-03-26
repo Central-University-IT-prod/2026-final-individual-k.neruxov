@@ -1,0 +1,20 @@
+spring:
+  docker:
+    compose:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+jwt:
+  secret: test-secret-minimum-32-characters-required-for-hmac-sha256-algorithm
+  access-token-expiration: 604800000
+
+server:
+  port: 0
+
+abtest:
+  guardrails:
+    check-interval-ms: 999999999
+  retention:
+    cleanup-interval-ms: 999999999

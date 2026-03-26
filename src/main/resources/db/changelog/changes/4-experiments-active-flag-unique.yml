@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4-experiments-active-flag-unique
+      author: Neruxov
+      changes:
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX IF NOT EXISTS uq_experiments_active_flag_key
+              ON experiments (lower(flag_key))
+              WHERE status IN ('IN_REVIEW', 'APPROVED', 'RUNNING', 'PAUSED');

@@ -1,0 +1,81 @@
+databaseChangeLog:
+  - changeSet:
+      id: 23-notifications
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: notifications
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: rule_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: channel_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: channel_type
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: trigger_event
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: true
+              - column:
+                  name: experiment_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: message
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: error_details
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: notifications
+            indexName: idx_notifications_experiment_id_created_at
+            columns:
+              - column:
+                  name: experiment_id
+              - column:
+                  name: created_at
+        - createIndex:
+            tableName: notifications
+            indexName: idx_notifications_rule_id_created_at
+            columns:
+              - column:
+                  name: rule_id
+              - column:
+                  name: created_at

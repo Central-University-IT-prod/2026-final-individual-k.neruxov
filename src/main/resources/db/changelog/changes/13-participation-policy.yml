@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 13-participation-policy
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: participation_policy
+            columns:
+              - column:
+                  name: id
+                  type: SMALLINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: max_concurrent_experiments
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cooldown_seconds
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: prioritization_strategy
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+        - insert:
+            tableName: participation_policy
+            columns:
+              - column:
+                  name: id
+                  valueNumeric: 1
+              - column:
+                  name: max_concurrent_experiments
+                  valueNumeric: 3
+              - column:
+                  name: cooldown_seconds
+                  valueNumeric: 86400
+              - column:
+                  name: prioritization_strategy
+                  value: OLDEST

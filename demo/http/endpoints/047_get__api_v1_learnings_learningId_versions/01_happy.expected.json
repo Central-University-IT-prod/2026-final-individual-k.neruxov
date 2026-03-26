@@ -1,0 +1,80 @@
+[
+  {
+    "id": "<uuid>",
+    "experimentId": "<uuid>",
+    "experimentName": "exp-learning-395c2740",
+    "flagKey": "demo.flag.learning.395c2740",
+    "outcome": "NO_EFFECT",
+    "hypothesis": "initial hypothesis",
+    "notes": "patched again",
+    "createdById": "<uuid>",
+    "version": 3,
+    "createdAt": "<timestamp>",
+    "updatedAt": "<timestamp>",
+    "outcomeComment": "done",
+    "winnerVariantName": null,
+    "primaryMetricKey": null,
+    "targetingRule": null,
+    "guardrails": [],
+    "hadGuardrailTriggers": false,
+    "tags": [
+      "demo",
+      "checkout"
+    ],
+    "reportLink": null,
+    "ticketLink": null,
+    "updatedById": "<uuid>"
+  },
+  {
+    "id": "<uuid>",
+    "experimentId": "<uuid>",
+    "experimentName": "exp-learning-395c2740",
+    "flagKey": "demo.flag.learning.395c2740",
+    "outcome": "NO_EFFECT",
+    "hypothesis": "initial hypothesis",
+    "notes": "updated notes",
+    "createdById": "<uuid>",
+    "version": 2,
+    "createdAt": "<timestamp>",
+    "updatedAt": "<timestamp>",
+    "outcomeComment": "done",
+    "winnerVariantName": null,
+    "primaryMetricKey": null,
+    "targetingRule": null,
+    "guardrails": [],
+    "hadGuardrailTriggers": false,
+    "tags": [
+      "demo",
+      "checkout"
+    ],
+    "reportLink": null,
+    "ticketLink": null,
+    "updatedById": "<uuid>"
+  },
+  {
+    "id": "<uuid>",
+    "experimentId": "<uuid>",
+    "experimentName": "exp-learning-395c2740",
+    "flagKey": "demo.flag.learning.395c2740",
+    "outcome": "NO_EFFECT",
+    "hypothesis": "initial hypothesis",
+    "notes": "initial notes",
+    "createdById": "<uuid>",
+    "version": 1,
+    "createdAt": "<timestamp>",
+    "updatedAt": "<timestamp>",
+    "outcomeComment": "done",
+    "winnerVariantName": null,
+    "primaryMetricKey": null,
+    "targetingRule": null,
+    "guardrails": [],
+    "hadGuardrailTriggers": false,
+    "tags": [
+      "demo",
+      "checkout"
+    ],
+    "reportLink": null,
+    "ticketLink": null,
+    "updatedById": "<uuid>"
+  }
+]

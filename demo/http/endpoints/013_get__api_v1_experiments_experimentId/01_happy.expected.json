@@ -1,0 +1,37 @@
+{
+  "id": "<uuid>",
+  "flagKey": "demo.flag.draft.395c2740",
+  "name": "exp-draft-395c2740",
+  "status": "DRAFT",
+  "version": 1,
+  "audiencePercentage": 1.0,
+  "variants": [
+    {
+      "name": "control",
+      "value": "control",
+      "weight": 0.5,
+      "isControl": true
+    },
+    {
+      "name": "treatment",
+      "value": "treatment",
+      "weight": 0.5,
+      "isControl": false
+    }
+  ],
+  "createdById": "<uuid>",
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "description": null,
+  "targetingRule": null,
+  "primaryMetricKey": null,
+  "metricKeys": [],
+  "guardrails": [],
+  "conflictDomains": null,
+  "conflictPolicy": null,
+  "conflictPriority": null,
+  "conflictBid": null,
+  "outcome": null,
+  "outcomeComment": null,
+  "winnerVariantName": null
+}

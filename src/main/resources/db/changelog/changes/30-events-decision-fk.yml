@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 30-events-decision-fk
+      author: Neruxov
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: events
+            baseColumnNames: decision_id
+            referencedTableName: decisions
+            referencedColumnNames: id
+            constraintName: fk_events_decision_id
+            onDelete: RESTRICT
+            onUpdate: RESTRICT

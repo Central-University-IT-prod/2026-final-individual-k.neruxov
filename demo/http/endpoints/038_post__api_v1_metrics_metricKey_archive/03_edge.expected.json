@@ -1,0 +1,4 @@
+{
+  "message": "Metric is already archived",
+  "httpCode": 409
+}

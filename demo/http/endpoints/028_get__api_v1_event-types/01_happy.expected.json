@@ -1,0 +1,279 @@
+{
+  "content": [
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Exposure",
+      "eventKind": "EXPOSURE",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Purchase",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Latency",
+      "eventKind": "TECHNICAL",
+      "status": "ACTIVE",
+      "requiresExposure": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": [
+        {
+          "name": "latencyMs",
+          "fieldType": "NUMBER"
+        }
+      ]
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Exposure",
+      "eventKind": "EXPOSURE",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "View",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Purchase",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": [
+        {
+          "name": "revenue",
+          "fieldType": "NUMBER"
+        }
+      ]
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Exposure",
+      "eventKind": "EXPOSURE",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "View",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Purchase",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": [
+        {
+          "name": "revenue",
+          "fieldType": "NUMBER"
+        }
+      ]
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Exposure",
+      "eventKind": "EXPOSURE",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "View",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Purchase",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": [
+        {
+          "name": "revenue",
+          "fieldType": "NUMBER"
+        }
+      ]
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Exposure",
+      "eventKind": "EXPOSURE",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "View",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Purchase",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": [
+        {
+          "name": "revenue",
+          "fieldType": "NUMBER"
+        }
+      ]
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Exposure",
+      "eventKind": "EXPOSURE",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "View",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Purchase",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": [
+        {
+          "name": "revenue",
+          "fieldType": "NUMBER"
+        }
+      ]
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Exposure",
+      "eventKind": "EXPOSURE",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "View",
+      "eventKind": "BUSINESS",
+      "status": "ACTIVE",
+      "requiresExposure": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "requiredFields": []
+    }
+  ],
+  "page": 0,
+  "totalElements": 57,
+  "totalPages": 3,
+  "size": 20,
+  "hasNext": true
+}

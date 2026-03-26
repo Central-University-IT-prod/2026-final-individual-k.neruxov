@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - changeSet:
+      id: 29-conflict-resolution-audits
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: conflict_resolution_audits
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: subject_id
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: conflict_domain
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: policy
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: winner_experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_conflict_resolution_audits_winner_experiment
+                    references: experiments(id)
+              - column:
+                  name: losing_experiment_ids
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resolved_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: conflict_resolution_audits
+            indexName: idx_conflict_resolution_audits_subject_resolved_at
+            columns:
+              - column:
+                  name: subject_id
+              - column:
+                  name: resolved_at
+        - createIndex:
+            tableName: conflict_resolution_audits
+            indexName: idx_conflict_resolution_audits_domain_resolved_at
+            columns:
+              - column:
+                  name: conflict_domain
+              - column:
+                  name: resolved_at

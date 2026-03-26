@@ -1,0 +1,68 @@
+databaseChangeLog:
+  - changeSet:
+      id: 34-experiment-metrics
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: experiment_metrics
+            columns:
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_experiment_metrics_experiment_id
+                    references: experiments(id)
+                    deleteCascade: true
+              - column:
+                  name: metric_key
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_primary
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: experiment_metrics
+            columnNames: experiment_id, metric_key
+            constraintName: pk_experiment_metrics
+        - createIndex:
+            tableName: experiment_metrics
+            indexName: idx_experiment_metrics_metric_key
+            columns:
+              - column:
+                  name: metric_key
+        - sql:
+            sql: |
+              CREATE UNIQUE INDEX uq_experiment_metrics_single_primary
+              ON experiment_metrics (experiment_id)
+              WHERE is_primary = true;
+        - sql:
+            sql: |
+              INSERT INTO experiment_metrics (experiment_id, metric_key, is_primary)
+              SELECT e.id, TRIM(e.primary_metric_key), true
+              FROM experiments e
+              WHERE COALESCE(TRIM(e.primary_metric_key), '') <> ''
+              ON CONFLICT (experiment_id, metric_key)
+              DO UPDATE SET is_primary = experiment_metrics.is_primary OR EXCLUDED.is_primary;
+        - sql:
+            sql: |
+              INSERT INTO experiment_metrics (experiment_id, metric_key, is_primary)
+              SELECT
+                  e.id,
+                  TRIM(metric_value) AS metric_key,
+                  false
+              FROM experiments e,
+                   regexp_split_to_table(COALESCE(e.metric_keys, ''), ',') AS metric_value
+              WHERE TRIM(metric_value) <> ''
+              ON CONFLICT (experiment_id, metric_key)
+              DO UPDATE SET is_primary = experiment_metrics.is_primary OR EXCLUDED.is_primary;
+        - dropColumn:
+            tableName: experiments
+            columnName: primary_metric_key
+        - dropColumn:
+            tableName: experiments
+            columnName: metric_keys

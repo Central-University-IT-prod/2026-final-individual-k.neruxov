@@ -1,0 +1,185 @@
+{
+  "content": [
+    {
+      "id": "<uuid>",
+      "name": "telegram-high-rejection-main",
+      "triggerEvents": [
+        "HIGH_REJECTION_RATE"
+      ],
+      "channelIds": [
+        "<uuid>"
+      ],
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "experimentId": null,
+      "flagKey": null,
+      "ownerUserId": null,
+      "metricKeys": null,
+      "rateLimitSeconds": 0,
+      "groupingWindowSeconds": 0,
+      "messageTemplate": null
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874639-lifecycle-all",
+      "triggerEvents": [
+        "EXPERIMENT_APPROVED",
+        "EXPERIMENT_ARCHIVED",
+        "EXPERIMENT_CHANGES_REQUESTED",
+        "EXPERIMENT_COMPLETED",
+        "EXPERIMENT_PAUSED",
+        "EXPERIMENT_REJECTED",
+        "EXPERIMENT_RESUMED",
+        "EXPERIMENT_STARTED",
+        "EXPERIMENT_SUBMITTED_FOR_REVIEW"
+      ],
+      "channelIds": [
+        "<uuid>",
+        "<uuid>"
+      ],
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "experimentId": null,
+      "flagKey": null,
+      "ownerUserId": null,
+      "metricKeys": null,
+      "rateLimitSeconds": 0,
+      "groupingWindowSeconds": 0,
+      "messageTemplate": null
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874681-lifecycle-all",
+      "triggerEvents": [
+        "EXPERIMENT_APPROVED",
+        "EXPERIMENT_ARCHIVED",
+        "EXPERIMENT_CHANGES_REQUESTED",
+        "EXPERIMENT_COMPLETED",
+        "EXPERIMENT_PAUSED",
+        "EXPERIMENT_REJECTED",
+        "EXPERIMENT_RESUMED",
+        "EXPERIMENT_STARTED",
+        "EXPERIMENT_SUBMITTED_FOR_REVIEW"
+      ],
+      "channelIds": [
+        "<uuid>",
+        "<uuid>"
+      ],
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "experimentId": null,
+      "flagKey": null,
+      "ownerUserId": null,
+      "metricKeys": null,
+      "rateLimitSeconds": 0,
+      "groupingWindowSeconds": 0,
+      "messageTemplate": null
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874732-lifecycle-all",
+      "triggerEvents": [
+        "EXPERIMENT_APPROVED",
+        "EXPERIMENT_ARCHIVED",
+        "EXPERIMENT_CHANGES_REQUESTED",
+        "EXPERIMENT_COMPLETED",
+        "EXPERIMENT_PAUSED",
+        "EXPERIMENT_REJECTED",
+        "EXPERIMENT_RESUMED",
+        "EXPERIMENT_STARTED",
+        "EXPERIMENT_SUBMITTED_FOR_REVIEW"
+      ],
+      "channelIds": [
+        "<uuid>",
+        "<uuid>"
+      ],
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "experimentId": null,
+      "flagKey": null,
+      "ownerUserId": null,
+      "metricKeys": null,
+      "rateLimitSeconds": 0,
+      "groupingWindowSeconds": 0,
+      "messageTemplate": null
+    },
+    {
+      "id": "<uuid>",
+      "name": "e2e-1771874782-lifecycle-all",
+      "triggerEvents": [
+        "EXPERIMENT_APPROVED",
+        "EXPERIMENT_ARCHIVED",
+        "EXPERIMENT_CHANGES_REQUESTED",
+        "EXPERIMENT_COMPLETED",
+        "EXPERIMENT_PAUSED",
+        "EXPERIMENT_REJECTED",
+        "EXPERIMENT_RESUMED",
+        "EXPERIMENT_STARTED",
+        "EXPERIMENT_SUBMITTED_FOR_REVIEW"
+      ],
+      "channelIds": [
+        "<uuid>",
+        "<uuid>"
+      ],
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "experimentId": null,
+      "flagKey": null,
+      "ownerUserId": null,
+      "metricKeys": null,
+      "rateLimitSeconds": 0,
+      "groupingWindowSeconds": 0,
+      "messageTemplate": null
+    },
+    {
+      "id": "<uuid>",
+      "name": "rule-main-395c2740",
+      "triggerEvents": [
+        "EXPERIMENT_STARTED"
+      ],
+      "channelIds": [
+        "<uuid>"
+      ],
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "experimentId": null,
+      "flagKey": null,
+      "ownerUserId": null,
+      "metricKeys": null,
+      "rateLimitSeconds": 0,
+      "groupingWindowSeconds": 0,
+      "messageTemplate": null
+    },
+    {
+      "id": "<uuid>",
+      "name": "rule-delete-395c2740",
+      "triggerEvents": [
+        "EXPERIMENT_PAUSED"
+      ],
+      "channelIds": [
+        "<uuid>"
+      ],
+      "enabled": true,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "experimentId": null,
+      "flagKey": null,
+      "ownerUserId": null,
+      "metricKeys": null,
+      "rateLimitSeconds": 0,
+      "groupingWindowSeconds": 0,
+      "messageTemplate": null
+    }
+  ],
+  "page": 0,
+  "totalElements": 7,
+  "totalPages": 1,
+  "size": 20,
+  "hasNext": false
+}

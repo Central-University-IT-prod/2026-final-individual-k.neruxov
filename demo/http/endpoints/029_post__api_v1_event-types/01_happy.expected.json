@@ -1,0 +1,12 @@
+{
+  "id": "<uuid>",
+  "key": "demo.evt.create.395c2740",
+  "name": "new event type",
+  "eventKind": "BUSINESS",
+  "status": "ACTIVE",
+  "requiresExposure": false,
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "description": null,
+  "requiredFields": []
+}

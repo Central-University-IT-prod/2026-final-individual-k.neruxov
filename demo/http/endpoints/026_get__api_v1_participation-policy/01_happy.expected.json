@@ -1,0 +1,5 @@
+{
+  "maxConcurrentExperiments": 1,
+  "cooldownSeconds": 0,
+  "prioritizationStrategy": "LEAST_PARTICIPANTS"
+}

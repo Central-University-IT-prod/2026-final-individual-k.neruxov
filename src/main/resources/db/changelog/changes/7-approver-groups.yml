@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 7-approver-groups
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: approver_groups
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: experimenter_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    unique: true
+                    foreignKeyName: fk_approver_groups_experimenter_id
+                    references: users(id)
+              - column:
+                  name: min_approvals
+                  type: INT
+                  constraints:
+                    nullable: false

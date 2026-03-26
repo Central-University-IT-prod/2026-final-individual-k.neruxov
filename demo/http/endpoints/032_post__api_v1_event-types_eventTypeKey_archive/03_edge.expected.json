@@ -1,0 +1,4 @@
+{
+  "message": "Event type is already archived",
+  "httpCode": 409
+}

@@ -1,0 +1,7 @@
+{
+  "id": "<uuid>",
+  "email": "new-user-395c2740@example.com",
+  "displayName": "New User",
+  "role": "VIEWER",
+  "createdAt": "<timestamp>"
+}

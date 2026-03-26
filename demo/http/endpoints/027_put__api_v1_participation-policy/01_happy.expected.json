@@ -1,0 +1,5 @@
+{
+  "maxConcurrentExperiments": 3,
+  "cooldownSeconds": 60,
+  "prioritizationStrategy": "OLDEST"
+}

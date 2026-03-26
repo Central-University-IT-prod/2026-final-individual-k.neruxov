@@ -1,0 +1,4 @@
+{
+  "message": "This endpoint only accepts [GET] methods",
+  "httpCode": 405
+}

@@ -1,0 +1,4 @@
+{
+  "message": "Message not readable: JSON parse error: Cannot construct instance of `xyz.neruxov.abtest.api.model.Role`, problem: Unexpected value 'NOT_A_ROLE' for enum 'Role'",
+  "httpCode": 400
+}

@@ -1,0 +1,7 @@
+{
+  "experimenterId": "<uuid>",
+  "approverIds": [
+    "<uuid>"
+  ],
+  "minApprovals": 1
+}

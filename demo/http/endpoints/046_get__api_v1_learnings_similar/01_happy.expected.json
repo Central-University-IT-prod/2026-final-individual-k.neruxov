@@ -1,0 +1,70 @@
+[
+  {
+    "learningId": "<uuid>",
+    "experimentId": "<uuid>",
+    "experimentName": "exp-old-1771330637",
+    "flagKey": "flag_old_1771330637",
+    "outcome": "NO_EFFECT",
+    "similarityScore": 1.0,
+    "outcomeComment": "manual smoke completion",
+    "primaryMetricKey": null,
+    "primaryMetricValue": null,
+    "guardrails": [],
+    "hadGuardrailTriggers": false,
+    "tags": [
+      "shit",
+      "fuck",
+      "dip",
+      "ship",
+      "derek"
+    ],
+    "hypothesis": "hell fuck idk",
+    "matchReasons": [
+      "SIMILAR_AUDIENCE_PERCENTAGE",
+      "SIMILAR_VARIANT_STRUCTURE"
+    ]
+  },
+  {
+    "learningId": "<uuid>",
+    "experimentId": "<uuid>",
+    "experimentName": "exp-learning-6d31978f",
+    "flagKey": "demo.flag.learning.6d31978f",
+    "outcome": "NO_EFFECT",
+    "similarityScore": 1.0,
+    "outcomeComment": "done",
+    "primaryMetricKey": null,
+    "primaryMetricValue": null,
+    "guardrails": [],
+    "hadGuardrailTriggers": false,
+    "tags": [
+      "demo",
+      "checkout"
+    ],
+    "hypothesis": "initial hypothesis",
+    "matchReasons": [
+      "SIMILAR_AUDIENCE_PERCENTAGE",
+      "SIMILAR_VARIANT_STRUCTURE"
+    ]
+  },
+  {
+    "learningId": "<uuid>",
+    "experimentId": "<uuid>",
+    "experimentName": "exp-learningcreate-395c2740",
+    "flagKey": "demo.flag.learningcreate.395c2740",
+    "outcome": "NO_EFFECT",
+    "similarityScore": 1.0,
+    "outcomeComment": "done",
+    "primaryMetricKey": null,
+    "primaryMetricValue": null,
+    "guardrails": [],
+    "hadGuardrailTriggers": false,
+    "tags": [
+      "demo"
+    ],
+    "hypothesis": "new hyp",
+    "matchReasons": [
+      "SIMILAR_AUDIENCE_PERCENTAGE",
+      "SIMILAR_VARIANT_STRUCTURE"
+    ]
+  }
+]

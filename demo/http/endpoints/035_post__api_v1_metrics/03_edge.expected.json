@@ -1,0 +1,4 @@
+{
+  "message": "Metric with key 'demo.metric.create.395c2740' already exists",
+  "httpCode": 409
+}

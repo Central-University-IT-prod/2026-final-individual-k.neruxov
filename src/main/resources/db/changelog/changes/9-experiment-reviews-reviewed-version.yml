@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 9-experiment-reviews-reviewed-version
+      author: Neruxov
+      changes:
+        - addColumn:
+            tableName: experiment_reviews
+            columns:
+              - column:
+                  name: reviewed_version
+                  type: INT
+                  defaultValueNumeric: 1
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: experiment_reviews
+            indexName: idx_experiment_reviews_exp_version_decision
+            columns:
+              - column:
+                  name: experiment_id
+              - column:
+                  name: reviewed_version
+              - column:
+                  name: decision
+        - addUniqueConstraint:
+            tableName: experiment_reviews
+            constraintName: uq_experiment_reviews_exp_reviewer_version
+            columnNames: experiment_id, reviewer_id, reviewed_version

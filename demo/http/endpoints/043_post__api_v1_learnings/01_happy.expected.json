@@ -1,0 +1,25 @@
+{
+  "id": "<uuid>",
+  "experimentId": "<uuid>",
+  "experimentName": "exp-learningcreate-395c2740",
+  "flagKey": "demo.flag.learningcreate.395c2740",
+  "outcome": "NO_EFFECT",
+  "hypothesis": "new hyp",
+  "notes": "new notes",
+  "createdById": "<uuid>",
+  "version": 1,
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "outcomeComment": "done",
+  "winnerVariantName": null,
+  "primaryMetricKey": null,
+  "targetingRule": null,
+  "guardrails": [],
+  "hadGuardrailTriggers": false,
+  "tags": [
+    "demo"
+  ],
+  "reportLink": null,
+  "ticketLink": null,
+  "updatedById": "<uuid>"
+}

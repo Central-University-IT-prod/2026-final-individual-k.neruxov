@@ -1,0 +1,4 @@
+{
+  "message": "minApprovals must be less than or equal to approverIds size",
+  "httpCode": 400
+}

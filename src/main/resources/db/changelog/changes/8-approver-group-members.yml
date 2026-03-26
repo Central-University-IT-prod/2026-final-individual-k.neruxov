@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 8-approver-group-members
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: approver_group_members
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: group_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_approver_group_members_group_id
+                    references: approver_groups(id)
+              - column:
+                  name: approver_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_approver_group_members_approver_id
+                    references: users(id)
+        - addUniqueConstraint:
+            tableName: approver_group_members
+            constraintName: uq_approver_group_members_group_approver
+            columnNames: group_id, approver_id
+        - createIndex:
+            tableName: approver_group_members
+            indexName: idx_approver_group_members_group_id
+            columns:
+              - column:
+                  name: group_id

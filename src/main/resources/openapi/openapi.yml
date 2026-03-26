@@ -1,0 +1,3731 @@
+openapi: 3.0.3
+info:
+  title: LOTTY A/B Platform API
+  version: 1.0.0
+  description: |
+    hi there :)
+servers:
+  - url: http://localhost:80
+tags:
+  - name: Users
+    description: Пользователи
+  - name: Auth
+    description: Аутентификация
+  - name: FeatureFlags
+    description: Управление фича-флагами
+  - name: Decisions
+    description: Выдача значений флагов
+  - name: ParticipationPolicy
+    description: Политика участия субъектов в экспериментах
+  - name: Experiments
+    description: Управление экспериментами и их жизненным циклом
+  - name: ApproverGroups
+    description: Настройка аппрувер-групп для экспериментаторов
+  - name: EventTypes
+    description: Каталог типов событий
+  - name: Events
+    description: Приём событий от продукта
+  - name: Metrics
+    description: Каталог настраиваемых метрик
+  - name: Reports
+    description: Отчёты по экспериментам
+  - name: Health
+    description: Проверки живости и готовности сервиса
+  - name: Learnings
+    description: Библиотека знаний — выводы и инсайты по завершённым экспериментам
+  - name: NotificationChannels
+    description: Каналы доставки уведомлений (Telegram, Slack)
+  - name: NotificationRules
+    description: Правила уведомлений (триггер → канал)
+  - name: Notifications
+    description: История отправленных уведомлений
+
+paths:
+  /api/v1/users:
+    post:
+      tags: [Users]
+      summary: Создание пользователя (только Admin)
+      operationId: createUser
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '201':
+          description: Пользователь создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '409':
+          description: Пользователь уже существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: Недостаточно прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/users/{userId}:
+    patch:
+      tags: [Users]
+      summary: Обновление пользователя (admin-only)
+      operationId: updateUser
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+      responses:
+        '200':
+          description: Пользователь обновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '404':
+          description: Пользователь не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: Недостаточно прав
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/users/me:
+    get:
+      tags: [Users]
+      summary: Профиль текущего пользователя
+      operationId: getMyUser
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Данные пользователя
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/sessions:
+    post:
+      tags: [Auth]
+      summary: Логин и создание сессии
+      operationId: createSession
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '201':
+          description: Сессия создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '401':
+          description: Неверные учетные данные
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/feature-flags:
+    get:
+      tags: [FeatureFlags]
+      summary: Список фича-флагов
+      operationId: listFeatureFlags
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - in: query
+          name: keyPrefix
+          description: Фильтр по префиксу ключа флага
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Страница со списком флагов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlagPage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [FeatureFlags]
+      summary: Создать фича-флаг
+      operationId: createFeatureFlag
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFeatureFlagRequest'
+      responses:
+        '201':
+          description: Флаг создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        '409':
+          description: Флаг с таким ключом уже существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/feature-flags/{flagKey}:
+    get:
+      tags: [FeatureFlags]
+      summary: Детали фича-флага
+      operationId: getFeatureFlagByKey
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FlagKeyPath'
+      responses:
+        '200':
+          description: Флаг найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        '404':
+          description: Флаг не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [FeatureFlags]
+      summary: Обновить значение флага по умолчанию
+      operationId: patchFeatureFlag
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FlagKeyPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFeatureFlagRequest'
+      responses:
+        '200':
+          description: Флаг обновлен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeatureFlag'
+        '404':
+          description: Флаг не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Некорректный тип значения по умолчанию
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Experiments ──────────────────────────────────────────────
+
+  /api/v1/experiments:
+    get:
+      tags: [ Experiments ]
+      summary: Список экспериментов
+      operationId: listExperiments
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - in: query
+          name: flagKey
+          description: Фильтр по ключу флага
+          schema:
+            type: string
+        - in: query
+          name: status
+          description: Фильтр по статусу эксперимента
+          schema:
+            $ref: '#/components/schemas/ExperimentStatus'
+      responses:
+        '200':
+          description: Страница со списком экспериментов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentPage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [ Experiments ]
+      summary: Создать эксперимент
+      operationId: createExperiment
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateExperimentRequest'
+      responses:
+        '201':
+          description: Эксперимент создан в статусе черновик
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '400':
+          description: Невалидные данные (нарушены инварианты вариантов, некорректный таргетинг и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Флаг не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Конфликт (активный эксперимент на этом флаге уже существует)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}:
+    get:
+      tags: [ Experiments ]
+      summary: Детали эксперимента
+      operationId: getExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Эксперимент найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [ Experiments ]
+      summary: Обновить эксперимент (в статусе черновик или отклонён)
+      operationId: updateExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateExperimentRequest'
+      responses:
+        '200':
+          description: Эксперимент обновлён, версия инкрементирована
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '400':
+          description: Невалидные данные
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Эксперимент не в статусе черновик или отклонён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/submit-review:
+    post:
+      tags: [ Experiments ]
+      summary: Отправить эксперимент на ревью
+      operationId: submitExperimentForReview
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Эксперимент переведён в статус «на ревью»
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Недопустимый переход (эксперимент не в статусе черновик)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/reviews:
+    get:
+      tags: [ Experiments ]
+      summary: История ревью эксперимента
+      operationId: listExperimentReviews
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Список записей ревью
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReviewEntry'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [ Experiments ]
+      summary: Оставить ревью (одобрить / запросить доработки / отклонить)
+      operationId: reviewExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+      responses:
+        '200':
+          description: Ревью принято, возвращает актуальное состояние эксперимента
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '403':
+          description: Нет прав на ревью этого эксперимента
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Эксперимент не в статусе «на ревью»
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/start:
+    post:
+      tags: [ Experiments ]
+      summary: Запустить эксперимент
+      operationId: startExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Эксперимент запущен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Эксперимент не в статусе «одобрен»
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/pause:
+    post:
+      tags: [ Experiments ]
+      summary: Поставить эксперимент на паузу
+      operationId: pauseExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Эксперимент поставлен на паузу
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Эксперимент не в статусе «запущен»
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/resume:
+    post:
+      tags: [ Experiments ]
+      summary: Возобновить эксперимент
+      operationId: resumeExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Эксперимент возобновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Эксперимент не в статусе «на паузе»
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/complete:
+    post:
+      tags: [ Experiments ]
+      summary: Завершить эксперимент с решением
+      operationId: completeExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteExperimentRequest'
+      responses:
+        '200':
+          description: Эксперимент завершён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '400':
+          description: Невалидные данные (например, ROLLOUT_WINNER без winnerVariantName)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Эксперимент не в статусе «запущен» или «на паузе»
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/archive:
+    post:
+      tags: [ Experiments ]
+      summary: Архивировать завершённый эксперимент
+      operationId: archiveExperiment
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Эксперимент архивирован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Эксперимент не в статусе «завершён»
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/versions:
+    get:
+      tags: [ Experiments ]
+      summary: История версий эксперимента (конфигурация и смены статуса)
+      operationId: listExperimentVersions
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Список версий конфигурации
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Experiment'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/experiments/{experimentId}/guardrail-triggers:
+    get:
+      tags: [ Experiments ]
+      summary: История срабатываний guardrails
+      operationId: listGuardrailTriggers
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+      responses:
+        '200':
+          description: Список срабатываний
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GuardrailTrigger'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Runtime Decide ───────────────────────────────────────────
+
+  /api/v1/decide:
+    post:
+      tags: [ Decisions ]
+      summary: Получить значения флагов для субъекта
+      operationId: decide
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecideRequest'
+      responses:
+        '200':
+          description: Решения по каждому запрошенному флагу
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DecideResponse'
+        '400':
+          description: Невалидные данные (пустой subjectId, пустой список флагов и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Participation Policy ───────────────────────────────────
+
+  /api/v1/participation-policy:
+    get:
+      tags: [ ParticipationPolicy ]
+      summary: Получить текущую политику участия субъектов
+      operationId: getParticipationPolicy
+      security:
+        - bearerAuth: [ ]
+      responses:
+        '200':
+          description: Текущая политика участия
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationPolicy'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    put:
+      tags: [ ParticipationPolicy ]
+      summary: Обновить политику участия субъектов
+      operationId: setParticipationPolicy
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetParticipationPolicyRequest'
+      responses:
+        '200':
+          description: Политика обновлена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationPolicy'
+        '400':
+          description: Невалидные данные (отрицательные значения, некорректная стратегия и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Health & Readiness ─────────────────────────────────────
+
+  /health:
+    get:
+      tags: [ Health ]
+      summary: Проверка живости (liveness)
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Сервис жив
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: АЛЕКСАНДР ШАХОВ Я ВАШ ФАНАТ
+
+  /ready:
+    get:
+      tags: [ Health ]
+      summary: Проверка готовности (readiness)
+      operationId: readinessCheck
+      responses:
+        '200':
+          description: Сервис готов принимать запросы
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: АЛЕКСАНДР ШАХОВ Я ВАШ ФАНАТ
+        '503':
+          description: Сервис не готов (например, отсутствуют таблицы БД)
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Database is not ready"
+
+  # ── Event Types ──────────────────────────────────────────────
+
+  /api/v1/event-types:
+    get:
+      tags: [ EventTypes ]
+      summary: Список типов событий
+      operationId: listEventTypes
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - in: query
+          name: status
+          description: Фильтр по статусу типа события
+          schema:
+            $ref: '#/components/schemas/EventTypeStatus'
+      responses:
+        '200':
+          description: Страница со списком типов событий
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventTypePage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [ EventTypes ]
+      summary: Создать тип события
+      operationId: createEventType
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEventTypeRequest'
+      responses:
+        '201':
+          description: Тип события создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventType'
+        '409':
+          description: Тип с таким ключом уже существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/event-types/{eventTypeKey}:
+    get:
+      tags: [ EventTypes ]
+      summary: Детали типа события
+      operationId: getEventType
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/EventTypeKeyPath'
+      responses:
+        '200':
+          description: Тип события найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventType'
+        '404':
+          description: Тип события не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [ EventTypes ]
+      summary: Обновить тип события
+      operationId: updateEventType
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/EventTypeKeyPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateEventTypeRequest'
+      responses:
+        '200':
+          description: Тип события обновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventType'
+        '404':
+          description: Тип события не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/event-types/{eventTypeKey}/archive:
+    post:
+      tags: [ EventTypes ]
+      summary: Архивировать тип события
+      operationId: archiveEventType
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/EventTypeKeyPath'
+      responses:
+        '200':
+          description: Тип события архивирован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventType'
+        '404':
+          description: Тип события не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Тип события уже архивирован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Events ─────────────────────────────────────────────────
+
+  /api/v1/events:
+    post:
+      tags: [ Events ]
+      summary: Отправить пачку событий
+      operationId: ingestEvents
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngestEventsRequest'
+      responses:
+        '200':
+          description: Результат приёма событий
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestEventsResponse'
+
+  # ── Metrics Catalog ────────────────────────────────────────
+
+  /api/v1/metrics:
+    get:
+      tags: [ Metrics ]
+      summary: Список метрик
+      operationId: listMetrics
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - in: query
+          name: status
+          description: Фильтр по статусу метрики
+          schema:
+            $ref: '#/components/schemas/MetricStatus'
+      responses:
+        '200':
+          description: Страница со списком метрик
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricPage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [ Metrics ]
+      summary: Создать метрику
+      operationId: createMetric
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMetricRequest'
+      responses:
+        '201':
+          description: Метрика создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Metric'
+        '400':
+          description: Невалидные данные (отсутствует обязательное поле для выбранной агрегации и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Метрика с таким ключом уже существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/metrics/{metricKey}:
+    get:
+      tags: [ Metrics ]
+      summary: Детали метрики
+      operationId: getMetric
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/MetricKeyPath'
+      responses:
+        '200':
+          description: Метрика найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Metric'
+        '404':
+          description: Метрика не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [ Metrics ]
+      summary: Обновить метрику
+      operationId: updateMetric
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/MetricKeyPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMetricRequest'
+      responses:
+        '200':
+          description: Метрика обновлена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Metric'
+        '404':
+          description: Метрика не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/metrics/{metricKey}/archive:
+    post:
+      tags: [ Metrics ]
+      summary: Архивировать метрику
+      operationId: archiveMetric
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/MetricKeyPath'
+      responses:
+        '200':
+          description: Метрика архивирована
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Metric'
+        '404':
+          description: Метрика не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Метрика уже архивирована
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Reports ───────────────────────────────────────────────
+
+  /api/v1/experiments/{experimentId}/report:
+    get:
+      tags: [ Reports ]
+      summary: Отчёт по эксперименту за период
+      operationId: getExperimentReport
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimentIdPath'
+        - in: query
+          name: from
+          required: true
+          description: Начало периода отчёта (включительно)
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: to
+          required: true
+          description: Конец периода отчёта (не включительно)
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: interval
+          required: false
+          description: Шаг временных интервалов для динамики метрик. По умолчанию DAY.
+          schema:
+            $ref: '#/components/schemas/ReportInterval'
+        - in: query
+          name: segment
+          required: false
+          description: Фильтр по сегменту в DSL формате таргетинга (например, "country == 'US' AND platform == 'ios'")
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Сводный отчёт по эксперименту за указанный период
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentReport'
+        '400':
+          description: Невалидные параметры (некорректный период, from >= to и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Approver Groups ─────────────────────────────────────────
+
+  /api/v1/approver-groups/{experimenterId}:
+    get:
+      tags: [ ApproverGroups ]
+      summary: Получить аппрувер-группу экспериментатора
+      operationId: getApproverGroup
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimenterIdPath'
+      responses:
+        '200':
+          description: Аппрувер-группа
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApproverGroup'
+        '404':
+          description: Экспериментатор не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    put:
+      tags: [ ApproverGroups ]
+      summary: Настроить аппрувер-группу экспериментатора
+      operationId: setApproverGroup
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/ExperimenterIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetApproverGroupRequest'
+      responses:
+        '200':
+          description: Аппрувер-группа обновлена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApproverGroup'
+        '400':
+          description: Невалидные данные (пользователь не APPROVER, порог больше числа аппруверов и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Экспериментатор не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Learnings Library ───────────────────────────────────────
+
+  /api/v1/learnings:
+    get:
+      tags: [ Learnings ]
+      summary: Поиск и список learnings
+      operationId: listLearnings
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - in: query
+          name: q
+          description: Полнотекстовый поиск по названию эксперимента, гипотезе, заметкам и тегам
+          schema:
+            type: string
+        - in: query
+          name: flagKey
+          description: Фильтр по ключу флага
+          schema:
+            type: string
+        - in: query
+          name: ownerUserId
+          description: Фильтр по владельцу/создателю эксперимента
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: outcome
+          description: Фильтр по результату эксперимента
+          schema:
+            $ref: '#/components/schemas/ExperimentOutcome'
+        - in: query
+          name: primaryMetricKey
+          description: Фильтр по основной метрике
+          schema:
+            type: string
+        - in: query
+          name: tag
+          description: Фильтр по тегу (продуктовая зона)
+          schema:
+            type: string
+        - in: query
+          name: from
+          description: Начало периода (по дате завершения эксперимента, включительно)
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: to
+          description: Конец периода (по дате завершения эксперимента, не включительно)
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Страница с результатами поиска
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningPage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [ Learnings ]
+      summary: Создать learning для эксперимента
+      operationId: createLearning
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLearningRequest'
+      responses:
+        '201':
+          description: Learning создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Learning'
+        '400':
+          description: Невалидные данные (пустая гипотеза и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Learning для этого эксперимента уже существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/learnings/{learningId}:
+    get:
+      tags: [ Learnings ]
+      summary: Детали learning
+      operationId: getLearning
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/LearningIdPath'
+      responses:
+        '200':
+          description: Learning найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Learning'
+        '404':
+          description: Learning не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [ Learnings ]
+      summary: Обновить learning
+      operationId: updateLearning
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/LearningIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateLearningRequest'
+      responses:
+        '200':
+          description: Learning обновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Learning'
+        '404':
+          description: Learning не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/learnings/similar:
+    get:
+      tags: [ Learnings ]
+      summary: Найти похожие learnings для эксперимента
+      operationId: findSimilarLearnings
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: experimentId
+          required: true
+          description: Идентификатор эксперимента, для которого ищутся похожие learnings
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: limit
+          description: Максимальное количество похожих результатов
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 5
+      responses:
+        '200':
+          description: Список похожих экспериментов с краткими итогами
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SimilarLearning'
+        '404':
+          description: Эксперимент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/learnings/{learningId}/versions:
+    get:
+      tags: [ Learnings ]
+      summary: История версий learning
+      operationId: listLearningVersions
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/LearningIdPath'
+      responses:
+        '200':
+          description: Список версий learning
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Learning'
+        '404':
+          description: Learning не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Notification Channels ───────────────────────────────────
+
+  /api/v1/notification-channels:
+    get:
+      tags: [ NotificationChannels ]
+      summary: Список каналов уведомлений
+      operationId: listNotificationChannels
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+      responses:
+        '200':
+          description: Страница со списком каналов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationChannelPage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [ NotificationChannels ]
+      summary: Создать канал уведомлений
+      operationId: createNotificationChannel
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNotificationChannelRequest'
+      responses:
+        '201':
+          description: Канал создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationChannel'
+        '400':
+          description: Невалидные данные (отсутствуют обязательные поля конфигурации для выбранного типа)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Канал с таким именем уже существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/notification-channels/{channelId}:
+    get:
+      tags: [ NotificationChannels ]
+      summary: Детали канала уведомлений
+      operationId: getNotificationChannel
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/NotificationChannelIdPath'
+      responses:
+        '200':
+          description: Канал найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationChannel'
+        '404':
+          description: Канал не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [ NotificationChannels ]
+      summary: Обновить канал уведомлений
+      operationId: updateNotificationChannel
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/NotificationChannelIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNotificationChannelRequest'
+      responses:
+        '200':
+          description: Канал обновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationChannel'
+        '404':
+          description: Канал не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    delete:
+      tags: [ NotificationChannels ]
+      summary: Удалить канал уведомлений
+      operationId: deleteNotificationChannel
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/NotificationChannelIdPath'
+      responses:
+        '204':
+          description: Канал удалён
+        '404':
+          description: Канал не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Канал используется в активных правилах уведомлений
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Notification Rules ──────────────────────────────────────
+
+  /api/v1/notification-rules:
+    get:
+      tags: [ NotificationRules ]
+      summary: Список правил уведомлений
+      operationId: listNotificationRules
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - in: query
+          name: enabled
+          description: Фильтр по статусу активности правила
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Страница со списком правил
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRulePage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags: [ NotificationRules ]
+      summary: Создать правило уведомлений
+      operationId: createNotificationRule
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNotificationRuleRequest'
+      responses:
+        '201':
+          description: Правило создано
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRule'
+        '400':
+          description: Невалидные данные (пустой список триггеров, несуществующий канал и т.д.)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/v1/notification-rules/{ruleId}:
+    get:
+      tags: [ NotificationRules ]
+      summary: Детали правила уведомлений
+      operationId: getNotificationRule
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/NotificationRuleIdPath'
+      responses:
+        '200':
+          description: Правило найдено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRule'
+        '404':
+          description: Правило не найдено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    patch:
+      tags: [ NotificationRules ]
+      summary: Обновить правило уведомлений
+      operationId: updateNotificationRule
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/NotificationRuleIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNotificationRuleRequest'
+      responses:
+        '200':
+          description: Правило обновлено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationRule'
+        '404':
+          description: Правило не найдено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    delete:
+      tags: [ NotificationRules ]
+      summary: Удалить правило уведомлений
+      operationId: deleteNotificationRule
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - $ref: '#/components/parameters/NotificationRuleIdPath'
+      responses:
+        '204':
+          description: Правило удалено
+        '404':
+          description: Правило не найдено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  # ── Notification History ─────────────────────────────────────
+
+  /api/v1/notifications:
+    get:
+      tags: [ Notifications ]
+      summary: История отправленных уведомлений
+      operationId: listNotifications
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          description: Номер страницы (с 0)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - in: query
+          name: size
+          description: Размер страницы
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - in: query
+          name: experimentId
+          description: Фильтр по идентификатору эксперимента
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: channelId
+          description: Фильтр по каналу доставки
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: ruleId
+          description: Фильтр по правилу уведомлений
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: triggerEvent
+          description: Фильтр по типу триггера
+          schema:
+            $ref: '#/components/schemas/NotificationTriggerEvent'
+        - in: query
+          name: status
+          description: Фильтр по статусу отправки
+          schema:
+            $ref: '#/components/schemas/NotificationDeliveryStatus'
+        - in: query
+          name: from
+          description: Начало периода (включительно)
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: to
+          description: Конец периода (не включительно)
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Страница с историей уведомлений
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationPage'
+        '401':
+          description: Неавторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    FlagKeyPath:
+      in: path
+      name: flagKey
+      required: true
+      schema:
+        type: string
+
+    ExperimentIdPath:
+      in: path
+      name: experimentId
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+    EventTypeKeyPath:
+      in: path
+      name: eventTypeKey
+      required: true
+      schema:
+        type: string
+
+    MetricKeyPath:
+      in: path
+      name: metricKey
+      required: true
+      schema:
+        type: string
+
+    ExperimenterIdPath:
+      in: path
+      name: experimenterId
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+    LearningIdPath:
+      in: path
+      name: learningId
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+    NotificationChannelIdPath:
+      in: path
+      name: channelId
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+    NotificationRuleIdPath:
+      in: path
+      name: ruleId
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    ApiError:
+      type: object
+      required: [message, httpCode]
+      properties:
+        message:
+          type: string
+        httpCode:
+          type: integer
+          format: int32
+
+    Role:
+      type: string
+      enum: [ADMIN, EXPERIMENTER, APPROVER, VIEWER]
+
+    UserProfile:
+      type: object
+      required: [ id, email, displayName, role, createdAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        displayName:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateUserRequest:
+      type: object
+      required: [ email, password, displayName ]
+      properties:
+        email:
+          type: string
+          format: email
+          example: viewer@example.com
+        password:
+          type: string
+          minLength: 8
+          example: testpass123
+        displayName:
+          type: string
+          example: Viewer User
+        role:
+          $ref: '#/components/schemas/Role'
+          description: Целевая роль создаваемого пользователя (если не задана — VIEWER)
+
+    UpdateUserRequest:
+      type: object
+      properties:
+        displayName:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+
+    CreateSessionRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: viewer@example.com
+        password:
+          type: string
+          example: testpass123
+
+    SessionResponse:
+      type: object
+      required: [accessToken]
+      properties:
+        accessToken:
+          type: string
+
+    FeatureFlagType:
+      type: string
+      enum: [STRING, NUMBER, BOOLEAN]
+      example: STRING
+
+    CreateFeatureFlagRequest:
+      type: object
+      required: [key, valueType, defaultValue]
+      properties:
+        key:
+          type: string
+          pattern: '^[a-z0-9._-]{3,100}$'
+          example: checkout.button_color
+        description:
+          type: string
+          example: example description
+        valueType:
+          allOf:
+            - $ref: '#/components/schemas/FeatureFlagType'
+          example: STRING
+        defaultValue:
+          example: green
+
+    UpdateFeatureFlagRequest:
+      type: object
+      required: [defaultValue]
+      properties:
+        defaultValue:
+          example: blue
+
+    FeatureFlag:
+      type: object
+      required: [id, key, valueType, defaultValue, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        key:
+          type: string
+        description:
+          type: string
+        valueType:
+          $ref: '#/components/schemas/FeatureFlagType'
+        defaultValue: { }
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    FeatureFlagPage:
+      type: object
+      required: [content, page, size, totalElements, totalPages]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeatureFlag'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    # ── Experiment schemas ──────────────────────────────────
+
+    ExperimentStatus:
+      type: string
+      enum: [ DRAFT, IN_REVIEW, APPROVED, RUNNING, PAUSED, COMPLETED, ARCHIVED, REJECTED ]
+
+    ExperimentOutcome:
+      type: string
+      enum: [ ROLLOUT_WINNER, ROLLBACK, NO_EFFECT ]
+      example: NO_EFFECT
+
+    ReviewDecision:
+      type: string
+      enum: [ APPROVED, CHANGES_REQUESTED, REJECTED ]
+      example: APPROVED
+      default: APPROVED
+
+    GuardrailAction:
+      type: string
+      enum: [ PAUSE, ROLLBACK_TO_CONTROL ]
+
+    TargetingRule:
+      type: string
+      description: |
+        Правило таргетинга в виде строки DSL.
+        Операторы: ==, !=, IN, NOT IN, >, >=, <, <=
+        Логика: AND, OR, NOT, скобки для группировки.
+        Типы значений: string, number, bool, date (YYYY-MM-DD).
+        Если у субъекта нет атрибута — сравнение считается false.
+      example: "country IN ['RU', 'KZ'] AND app_version >= '1.6.0' AND platform == 'ios'"
+
+    ExperimentVariant:
+      type: object
+      required: [ name, value, weight, isControl ]
+      properties:
+        name:
+          type: string
+          example: B
+        value:
+          description: Значение варианта (тип должен совпадать с valueType флага)
+        weight:
+          type: number
+          format: double
+          description: Вес варианта. Сумма весов всех variants должна равняться audiencePercentage эксперимента.
+          minimum: 0
+          maximum: 1
+          example: 0.5
+        isControl:
+          type: boolean
+
+    GuardrailConfig:
+      type: object
+      required: [ metricKey, threshold, windowSeconds, action ]
+      properties:
+        metricKey:
+          type: string
+        threshold:
+          type: number
+          format: double
+        windowSeconds:
+          type: integer
+          format: int64
+          example: 600
+        action:
+          $ref: '#/components/schemas/GuardrailAction'
+
+    GuardrailTrigger:
+      type: object
+      required: [ id, experimentId, metricKey, threshold, windowSeconds, action, actualValue, triggeredAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        experimentId:
+          type: string
+          format: uuid
+        metricKey:
+          type: string
+        threshold:
+          type: number
+          format: double
+        windowSeconds:
+          type: integer
+          format: int64
+        action:
+          $ref: '#/components/schemas/GuardrailAction'
+        actualValue:
+          type: number
+          format: double
+        triggeredAt:
+          type: string
+          format: date-time
+
+    ConflictPolicy:
+      type: string
+      description: |
+        Политика разрешения конфликтов для экспериментов в одном conflict domain.
+        MUTUAL_EXCLUSION — в домене побеждает только один эксперимент.
+        PRIORITY_TIERS — побеждает эксперимент с наибольшим conflictPriority; при равенстве применяется детерминированный tie-breaker.
+        BID — победитель выбирается конкурентно по ставке conflictBid с детерминированной выдачей для одного subjectId.
+      enum: [ MUTUAL_EXCLUSION, PRIORITY_TIERS, BID ]
+      example: MUTUAL_EXCLUSION
+
+    CreateExperimentRequest:
+      type: object
+      required: [ flagKey, name, audiencePercentage, variants ]
+      properties:
+        flagKey:
+          type: string
+          description: Ключ фича-флага, значение которого перекрывает эксперимент
+          example: checkout.button_color
+        name:
+          type: string
+          description: Человекочитаемое название эксперимента
+          example: example experiment
+        description:
+          type: string
+          description: Описание гипотезы и цели эксперимента
+          example: example description
+        audiencePercentage:
+          type: number
+          format: double
+          description: Доля аудитории эксперимента от 0 до 1. Сумма весов вариантов должна равняться audiencePercentage.
+          minimum: 0
+          maximum: 1
+          example: 0.2
+        variants:
+          type: array
+          description: Варианты эксперимента. Ровно один должен быть контрольным.
+          minItems: 1
+          example:
+            - name: A
+              value: green
+              weight: 0.5
+              isControl: true
+            - name: B
+              value: red
+              weight: 0.5
+              isControl: false
+          items:
+            $ref: '#/components/schemas/ExperimentVariant'
+        targetingRule:
+          allOf:
+            - $ref: '#/components/schemas/TargetingRule'
+          example: country == 'US'
+        primaryMetricKey:
+          type: string
+          description: Ключ основной метрики. Не должен дублироваться в metricKeys.
+          example: checkout.purchase
+        metricKeys:
+          type: array
+          description: Дополнительные (не-основные) метрики эксперимента.
+          example:
+            - checkout.click
+          items:
+            type: string
+        guardrails:
+          type: array
+          description: Конфигурация аварийных тормозов (guardrails)
+          example: [ ]
+          items:
+            $ref: '#/components/schemas/GuardrailConfig'
+        conflictDomains:
+          type: array
+          description: |
+            Список конфликтных доменов (поверхностей продукта), где эксперимент может конфликтовать с другими.
+            Если поле не задано или пустое — эксперимент не участвует в domain-based конфликт-резолвинге.
+          example:
+            - checkout-ui
+            - checkout-pricing
+          items:
+            type: string
+            minLength: 2
+            maxLength: 100
+        conflictPolicy:
+          allOf:
+            - $ref: '#/components/schemas/ConflictPolicy'
+          description: |
+            Политика разрешения конфликтов внутри conflictDomains.
+            Рекомендуется задавать вместе с conflictDomains.
+          example: MUTUAL_EXCLUSION
+        conflictPriority:
+          type: integer
+          format: int32
+          minimum: 0
+          description: |
+            Приоритет эксперимента для политики PRIORITY_TIERS.
+            Большее значение = более высокий приоритет.
+          example: 10
+        conflictBid:
+          type: number
+          format: double
+          minimum: 0
+          description: |
+            Ставка эксперимента для политики BID.
+            Чем больше значение, тем выше вероятность победы в конфликте.
+          example: 70.0
+
+    UpdateExperimentRequest:
+      type: object
+      description: Обновление эксперимента. Допустимо только в статусе DRAFT. Все поля опциональны — передаются только изменяемые.
+      properties:
+        name:
+          type: string
+          example: example experiment patched
+        description:
+          type: string
+          example: example description patched
+        audiencePercentage:
+          type: number
+          format: double
+          description: Доля аудитории эксперимента от 0 до 1. Сумма весов вариантов должна равняться audiencePercentage.
+          minimum: 0
+          maximum: 1
+          example: 0.3
+        variants:
+          type: array
+          example:
+            - name: A
+              value: green
+              weight: 0.4
+              isControl: true
+            - name: B
+              value: red
+              weight: 0.6
+              isControl: false
+          items:
+            $ref: '#/components/schemas/ExperimentVariant'
+        targetingRule:
+          allOf:
+            - $ref: '#/components/schemas/TargetingRule'
+          example: country == 'US'
+        primaryMetricKey:
+          type: string
+          description: Ключ основной метрики. Не должен дублироваться в metricKeys.
+          example: checkout.purchase
+        metricKeys:
+          type: array
+          description: Дополнительные (не-основные) метрики эксперимента.
+          example:
+            - checkout.click
+          items:
+            type: string
+        guardrails:
+          type: array
+          example: [ ]
+          items:
+            $ref: '#/components/schemas/GuardrailConfig'
+        conflictDomains:
+          type: array
+          description: |
+            Обновлённый список конфликтных доменов эксперимента.
+            Пустой список отключает domain-based конфликт-резолвинг для эксперимента.
+          example:
+            - checkout-ui
+          items:
+            type: string
+            minLength: 2
+            maxLength: 100
+        conflictPolicy:
+          allOf:
+            - $ref: '#/components/schemas/ConflictPolicy'
+          description: Политика разрешения конфликтов внутри conflictDomains.
+          example: PRIORITY_TIERS
+        conflictPriority:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Приоритет для политики PRIORITY_TIERS.
+          example: 20
+        conflictBid:
+          type: number
+          format: double
+          minimum: 0
+          description: Ставка для политики BID.
+          example: 55.5
+
+    Experiment:
+      type: object
+      required: [ id, flagKey, name, status, version, audiencePercentage, variants, createdById, createdAt, updatedAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        flagKey:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/ExperimentStatus'
+        version:
+          type: integer
+          format: int32
+          description: Номер версии конфигурации (начинается с 1)
+        audiencePercentage:
+          type: number
+          format: double
+          description: Доля аудитории эксперимента от 0 до 1. Сумма весов variants равна audiencePercentage.
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperimentVariant'
+        targetingRule:
+          $ref: '#/components/schemas/TargetingRule'
+        primaryMetricKey:
+          type: string
+        metricKeys:
+          type: array
+          items:
+            type: string
+        guardrails:
+          type: array
+          items:
+            $ref: '#/components/schemas/GuardrailConfig'
+        conflictDomains:
+          type: array
+          description: Список конфликтных доменов, в которых эксперимент участвует.
+          items:
+            type: string
+        conflictPolicy:
+          $ref: '#/components/schemas/ConflictPolicy'
+        conflictPriority:
+          type: integer
+          format: int32
+          description: Приоритет эксперимента для политики PRIORITY_TIERS.
+        conflictBid:
+          type: number
+          format: double
+          description: Ставка эксперимента для политики BID.
+        outcome:
+          $ref: '#/components/schemas/ExperimentOutcome'
+        outcomeComment:
+          type: string
+          description: Комментарий/обоснование решения при завершении
+        winnerVariantName:
+          type: string
+          description: Название победившего варианта (при ROLLOUT_WINNER)
+        createdById:
+          type: string
+          format: uuid
+          description: Идентификатор создателя (Experimenter)
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ExperimentPage:
+      type: object
+      required: [ content, page, size, totalElements, totalPages ]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Experiment'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    ReviewRequest:
+      type: object
+      required: [ decision ]
+      properties:
+        decision:
+          $ref: '#/components/schemas/ReviewDecision'
+        comment:
+          type: string
+          description: Комментарий к решению (обязателен при CHANGES_REQUESTED и REJECTED)
+          example: example comment
+
+    ReviewEntry:
+      type: object
+      required: [ id, experimentId, reviewerId, decision, createdAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        experimentId:
+          type: string
+          format: uuid
+        reviewerId:
+          type: string
+          format: uuid
+        decision:
+          $ref: '#/components/schemas/ReviewDecision'
+        comment:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    CompleteExperimentRequest:
+      type: object
+      required: [ outcome, comment ]
+      properties:
+        outcome:
+          allOf:
+            - $ref: '#/components/schemas/ExperimentOutcome'
+          example: NO_EFFECT
+        comment:
+          type: string
+          description: Обоснование решения
+          example: example result comment
+        winnerVariantName:
+          type: string
+          description: Название победившего варианта (обязательно при ROLLOUT_WINNER)
+          example: B
+
+    ApproverGroup:
+      type: object
+      required: [ experimenterId, approverIds, minApprovals ]
+      properties:
+        experimenterId:
+          type: string
+          format: uuid
+        approverIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        minApprovals:
+          type: integer
+          format: int32
+          minimum: 1
+
+    # ── Event Type schemas ──────────────────────────────────────
+
+    EventTypeStatus:
+      type: string
+      enum: [ ACTIVE, ARCHIVED ]
+      example: ACTIVE
+
+    EventFieldType:
+      type: string
+      enum: [ STRING, NUMBER, BOOLEAN ]
+      example: STRING
+
+    EventTypeKind:
+      type: string
+      enum: [ EXPOSURE, BUSINESS, TECHNICAL ]
+      example: BUSINESS
+
+    EventFieldDefinition:
+      type: object
+      required: [ name, fieldType ]
+      properties:
+        name:
+          type: string
+          description: Имя поля
+          example: screen
+        fieldType:
+          $ref: '#/components/schemas/EventFieldType'
+
+    CreateEventTypeRequest:
+      type: object
+      required: [ key, name, eventKind, requiresExposure ]
+      properties:
+        key:
+          type: string
+          pattern: '^[a-z0-9._-]{3,100}$'
+          description: Уникальный ключ типа события
+          example: button_clicked
+        name:
+          type: string
+          description: Человекочитаемое название
+          example: Клик по кнопке
+        eventKind:
+          $ref: '#/components/schemas/EventTypeKind'
+        description:
+          type: string
+          description: Описание типа события
+          example: Пользователь нажал на кнопку
+        requiredFields:
+          type: array
+          description: Обязательные дополнительные поля события
+          example:
+            - name: screen
+              fieldType: STRING
+          items:
+            $ref: '#/components/schemas/EventFieldDefinition'
+        requiresExposure:
+          type: boolean
+          description: Требуется ли факт показа (exposure) для атрибуции этого события
+          example: true
+
+    UpdateEventTypeRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Клик по кнопке (обновлено)
+        eventKind:
+          $ref: '#/components/schemas/EventTypeKind'
+        description:
+          type: string
+        requiredFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventFieldDefinition'
+        requiresExposure:
+          type: boolean
+
+    EventType:
+      type: object
+      required: [ id, key, name, status, eventKind, requiresExposure, createdAt, updatedAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        key:
+          type: string
+        name:
+          type: string
+        eventKind:
+          $ref: '#/components/schemas/EventTypeKind'
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/EventTypeStatus'
+        requiredFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventFieldDefinition'
+        requiresExposure:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    EventTypePage:
+      type: object
+      required: [ content, page, size, totalElements, totalPages ]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventType'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    # ── Event Ingestion schemas ──────────────────────────────────
+
+    EventItem:
+      type: object
+      required: [ eventId, eventTypeKey, decisionId, timestamp ]
+      properties:
+        eventId:
+          type: string
+          format: uuid
+          description: Уникальный идентификатор события (для дедупликации при ретраях)
+        eventTypeKey:
+          type: string
+          description: Ключ типа события из каталога
+          example: button_clicked
+        decisionId:
+          type: string
+          format: uuid
+          description: Идентификатор решения из /decide, к которому привязано событие
+        timestamp:
+          type: string
+          format: date-time
+          description: Время возникновения события на стороне продукта
+        properties:
+          type: object
+          additionalProperties: { }
+          description: Дополнительные поля события (согласно requiredFields типа)
+          example:
+            screen: checkout
+
+    IngestEventsRequest:
+      type: object
+      required: [ events ]
+      properties:
+        events:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items:
+            $ref: '#/components/schemas/EventItem'
+
+    IngestEventsResponse:
+      type: object
+      required: [ accepted, duplicates, rejected ]
+      properties:
+        accepted:
+          type: integer
+          format: int32
+          description: Количество принятых событий
+        duplicates:
+          type: integer
+          format: int32
+          description: Количество дубликатов (по eventId)
+        rejected:
+          type: integer
+          format: int32
+          description: Количество отклонённых событий
+        errors:
+          type: array
+          description: Список ошибок по отклонённым событиям
+          items:
+            $ref: '#/components/schemas/EventError'
+
+    EventError:
+      type: object
+      required: [ index, message ]
+      properties:
+        index:
+          type: integer
+          format: int32
+          description: Позиция события в массиве запроса
+        eventId:
+          type: string
+          format: uuid
+          description: Идентификатор события (если удалось распарсить)
+        message:
+          type: string
+          description: Причина отклонения
+
+    # ── Runtime Decide schemas ─────────────────────────────────
+
+    DecideRequest:
+      type: object
+      required: [ subjectId, flagKeys ]
+      properties:
+        subjectId:
+          type: string
+          minLength: 1
+          pattern: '.*\S.*'
+          description: Стабильный идентификатор субъекта (пользователь или устройство)
+          example: user-42
+        attributes:
+          type: object
+          additionalProperties: { }
+          description: Атрибуты субъекта для таргетинга (страна, версия приложения, платформа и т.п.)
+          example:
+            country: RU
+            app_version: "1.6.0"
+            platform: ios
+        flagKeys:
+          type: array
+          description: Список ключей флагов, значения которых нужны продукту
+          minItems: 1
+          maxItems: 100
+          example:
+            - checkout.button_color
+            - search.ranking_model
+          items:
+            type: string
+
+    FlagDecision:
+      type: object
+      required: [ flagKey, value, decisionId ]
+      properties:
+        flagKey:
+          type: string
+          description: Ключ флага
+          example: checkout.button_color
+        value:
+          description: Итоговое значение, которое продукт должен использовать
+          example: red
+        decisionId:
+          type: string
+          format: uuid
+          description: Служебный идентификатор решения для связывания с событиями (exposure, conversion и т.д.)
+        experimentId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Идентификатор эксперимента, если значение выдано экспериментом
+        variantName:
+          type: string
+          nullable: true
+          description: Имя выбранного варианта, если значение выдано экспериментом
+
+    DecideResponse:
+      type: object
+      required: [ results ]
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FlagDecision'
+
+    # ── Participation Policy schemas ──────────────────────────
+
+    PrioritizationStrategy:
+      type: string
+      description: |
+        Стратегия приоритизации при конкуренции нескольких экспериментов за субъекта.
+        OLDEST — приоритет у раньше запущенного эксперимента.
+        RANDOM — детерминированный случайный выбор, равномерное распределение.
+        LEAST_PARTICIPANTS — приоритет у эксперимента с наименьшим числом текущих участников.
+      enum: [ OLDEST, RANDOM, LEAST_PARTICIPANTS ]
+      example: OLDEST
+
+    ParticipationPolicy:
+      type: object
+      required: [ maxConcurrentExperiments, cooldownSeconds, prioritizationStrategy ]
+      properties:
+        maxConcurrentExperiments:
+          type: integer
+          format: int32
+          description: Максимальное число активных экспериментов, одновременно влияющих на одного субъекта
+          example: 3
+        cooldownSeconds:
+          type: integer
+          format: int64
+          description: Период отдыха (в секундах) после участия в эксперименте, в течение которого субъект не попадает в новые эксперименты
+          example: 86400
+        prioritizationStrategy:
+          $ref: '#/components/schemas/PrioritizationStrategy'
+
+    SetParticipationPolicyRequest:
+      type: object
+      required: [ maxConcurrentExperiments, cooldownSeconds, prioritizationStrategy ]
+      properties:
+        maxConcurrentExperiments:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Максимальное число активных экспериментов, одновременно влияющих на одного субъекта
+          example: 3
+        cooldownSeconds:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Период отдыха (в секундах) после участия в эксперименте
+          example: 86400
+        prioritizationStrategy:
+          allOf:
+            - $ref: '#/components/schemas/PrioritizationStrategy'
+          example: OLDEST
+
+    SetApproverGroupRequest:
+      type: object
+      required: [ approverIds, minApprovals ]
+      properties:
+        approverIds:
+          type: array
+          example:
+            - 11111111-1111-1111-1111-111111111111
+            - 22222222-2222-2222-2222-222222222222
+          items:
+            type: string
+            format: uuid
+        minApprovals:
+          type: integer
+          format: int32
+          minimum: 1
+          example: 1
+
+    # ── Metrics Catalog schemas ────────────────────────────────
+
+    MetricStatus:
+      type: string
+      enum: [ ACTIVE, ARCHIVED ]
+      example: ACTIVE
+
+    MetricAggregation:
+      type: string
+      description: |
+        Тип агрегации метрики по событиям.
+        COUNT — количество событий заданного типа.
+        SUM — сумма значений числового поля событий.
+        AVERAGE — среднее значение числового поля событий.
+        RATIO — отношение количества событий числителя к количеству событий знаменателя.
+        PERCENTILE — перцентиль значений числового поля событий.
+      enum: [ COUNT, SUM, AVERAGE, RATIO, PERCENTILE ]
+      example: COUNT
+
+    MetricAggregationOptions:
+      type: object
+      description: |
+        Дополнительные параметры агрегации.
+        Для SUM/AVERAGE/PERCENTILE ожидается fieldName.
+        Для PERCENTILE ожидается percentileValue.
+        Для RATIO ожидается denominatorEventTypeKey.
+      properties:
+        fieldName:
+          type: string
+          description: Имя числового поля события для агрегаций SUM, AVERAGE, PERCENTILE
+          example: latency_ms
+        percentileValue:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Значение перцентиля (0–100), обязательно для агрегации PERCENTILE
+          example: 95
+        denominatorEventTypeKey:
+          type: string
+          description: Ключ типа события для знаменателя (обязательно для RATIO)
+          example: page_view
+
+    CreateMetricRequest:
+      type: object
+      required: [ key, name, aggregation, eventTypeKey ]
+      properties:
+        key:
+          type: string
+          pattern: '^[a-z0-9._-]{3,100}$'
+          description: Уникальный ключ метрики
+          example: checkout.conversion_rate
+        name:
+          type: string
+          description: Человекочитаемое название метрики
+          example: Конверсия в покупку
+        description:
+          type: string
+          description: Описание метрики и назначение
+          example: Доля пользователей, совершивших покупку, от числа показов
+        aggregation:
+          allOf:
+            - $ref: '#/components/schemas/MetricAggregation'
+          example: RATIO
+        eventTypeKey:
+          type: string
+          description: Ключ типа события для подсчёта (числитель для RATIO)
+          example: button_clicked
+        aggregationOptions:
+          $ref: '#/components/schemas/MetricAggregationOptions'
+
+    UpdateMetricRequest:
+      type: object
+      description: Обновление метрики. Все поля опциональны — передаются только изменяемые.
+      properties:
+        name:
+          type: string
+          example: Конверсия в покупку (обновлено)
+        description:
+          type: string
+
+    Metric:
+      type: object
+      required: [ id, key, name, status, aggregation, eventTypeKey, createdAt, updatedAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        key:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/MetricStatus'
+        aggregation:
+          $ref: '#/components/schemas/MetricAggregation'
+        eventTypeKey:
+          type: string
+        aggregationOptions:
+          $ref: '#/components/schemas/MetricAggregationOptions'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    MetricPage:
+      type: object
+      required: [ content, page, size, totalElements, totalPages ]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    # ── Report schemas ─────────────────────────────────────────
+
+    ReportInterval:
+      type: string
+      description: Шаг временных интервалов для динамики метрик
+      enum: [ HOUR, DAY ]
+      default: DAY
+      example: DAY
+
+    DataQuality:
+      type: object
+      properties:
+        rejectedEvents:
+          type: integer
+          format: int64
+          description: Количество отклонённых событий
+        duplicateEvents:
+          type: integer
+          format: int64
+          description: Количество дубликатов событий
+        healthScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Оценка здоровья данных (0-100)
+
+    ExperimentReport:
+      type: object
+      required: [ experimentId, from, to, interval, totalSubjects, overallMetrics, variantReports ]
+      properties:
+        experimentId:
+          type: string
+          format: uuid
+          description: Идентификатор эксперимента
+        from:
+          type: string
+          format: date-time
+          description: Начало периода отчёта (включительно)
+        to:
+          type: string
+          format: date-time
+          description: Конец периода отчёта (не включительно)
+        interval:
+          $ref: '#/components/schemas/ReportInterval'
+        totalSubjects:
+          type: integer
+          format: int64
+          description: Общее число уникальных субъектов в эксперименте за период
+        overallMetrics:
+          type: array
+          description: Значения метрик по эксперименту в целом (все варианты вместе)
+          items:
+            $ref: '#/components/schemas/MetricValue'
+        variantReports:
+          type: array
+          description: Отчёт по каждому варианту эксперимента
+          items:
+            $ref: '#/components/schemas/VariantReport'
+        dataQuality:
+          $ref: '#/components/schemas/DataQuality'
+
+    VariantReport:
+      type: object
+      required: [ variantName, isControl, subjectCount, metrics ]
+      properties:
+        variantName:
+          type: string
+          description: Название варианта
+        isControl:
+          type: boolean
+          description: Является ли вариант контрольным
+        subjectCount:
+          type: integer
+          format: int64
+          description: Количество уникальных субъектов в варианте за период
+        metrics:
+          type: array
+          description: Значения метрик, настроенных для эксперимента (основная + дополнительные)
+          items:
+            $ref: '#/components/schemas/MetricValue'
+
+    MetricValue:
+      type: object
+      required: [ metricKey, metricName, isPrimary, value, timeSeries ]
+      properties:
+        metricKey:
+          type: string
+          description: Ключ метрики из каталога
+        metricName:
+          type: string
+          description: Человекочитаемое название метрики
+        isPrimary:
+          type: boolean
+          description: Признак основной метрики эксперимента
+        value:
+          type: number
+          format: double
+          description: Агрегированное значение метрики за весь период
+        timeSeries:
+          type: array
+          description: Динамика метрики по временным интервалам (гранулярность задаётся параметром запроса)
+          items:
+            $ref: '#/components/schemas/MetricDataPoint'
+
+    MetricDataPoint:
+      type: object
+      required: [ timestamp, value ]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: Начало временного интервала
+        value:
+          type: number
+          format: double
+          description: Значение метрики за этот интервал
+
+    # ── Learnings Library schemas ─────────────────────────────────
+
+    CreateLearningRequest:
+      type: object
+      required: [ experimentId, hypothesis, notes ]
+      properties:
+        experimentId:
+          type: string
+          format: uuid
+          description: Идентификатор эксперимента, к которому привязан learning
+        hypothesis:
+          type: string
+          description: Что хотели улучшить и почему
+          example: Красная кнопка привлечёт больше внимания и увеличит CTR на экране checkout
+        tags:
+          type: array
+          description: Теги продуктовой зоны для поиска и группировки
+          example:
+            - checkout
+            - ui-button
+          items:
+            type: string
+        reportLink:
+          type: string
+          description: Ссылка на отчёт/дашборд
+          example: /api/v1/experiments/abc-123/report?from=2026-01-01&to=2026-02-01
+        ticketLink:
+          type: string
+          description: Ссылка на тикет/PRD (если есть)
+          example: https://jira.example.com/browse/EXP-42
+        notes:
+          type: string
+          description: Короткие инсайты — почему так вышло (5–10 строк)
+          example: Красная кнопка дала +12% CTR, но guardrail по ошибкам не сработал — решили раскатывать.
+
+    UpdateLearningRequest:
+      type: object
+      description: Обновление learning. Все поля опциональны — передаются только изменяемые.
+      properties:
+        hypothesis:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        reportLink:
+          type: string
+        ticketLink:
+          type: string
+        notes:
+          type: string
+
+    Learning:
+      type: object
+      required: [ id, experimentId, experimentName, flagKey, outcome, hypothesis, notes, createdById, version, createdAt, updatedAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        experimentId:
+          type: string
+          format: uuid
+        experimentName:
+          type: string
+          description: Название эксперимента (денормализовано для удобства)
+        flagKey:
+          type: string
+          description: Ключ флага (денормализовано)
+        outcome:
+          $ref: '#/components/schemas/ExperimentOutcome'
+        outcomeComment:
+          type: string
+          description: Обоснование решения (из эксперимента)
+        winnerVariantName:
+          type: string
+          description: Победивший вариант (при ROLLOUT_WINNER)
+        primaryMetricKey:
+          type: string
+          description: Основная метрика эксперимента
+        targetingRule:
+          $ref: '#/components/schemas/TargetingRule'
+        guardrails:
+          type: array
+          description: Конфигурация guardrails эксперимента
+          items:
+            $ref: '#/components/schemas/GuardrailConfig'
+        hadGuardrailTriggers:
+          type: boolean
+          description: Были ли срабатывания guardrails во время эксперимента
+        hypothesis:
+          type: string
+        tags:
+          type: array
+          description: Пользовательские теги для категоризации и поиска
+          items:
+            type: string
+        reportLink:
+          type: string
+        ticketLink:
+          type: string
+        notes:
+          type: string
+        createdById:
+          type: string
+          format: uuid
+          description: Кто создал learning
+        updatedById:
+          type: string
+          format: uuid
+          description: Кто последний раз редактировал
+        version:
+          type: integer
+          minimum: 1
+          description: Номер версии learning
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    LearningPage:
+      type: object
+      required: [ content, page, size, totalElements, totalPages ]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Learning'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    SimilarLearning:
+      type: object
+      required: [ learningId, experimentId, experimentName, flagKey, outcome, similarityScore ]
+      properties:
+        learningId:
+          type: string
+          format: uuid
+        experimentId:
+          type: string
+          format: uuid
+        experimentName:
+          type: string
+        flagKey:
+          type: string
+        outcome:
+          $ref: '#/components/schemas/ExperimentOutcome'
+        outcomeComment:
+          type: string
+          description: Краткий итог
+        primaryMetricKey:
+          type: string
+        primaryMetricValue:
+          type: number
+          format: double
+          description: Значение основной метрики (эффект)
+        guardrails:
+          type: array
+          items:
+            $ref: '#/components/schemas/GuardrailConfig'
+        hadGuardrailTriggers:
+          type: boolean
+          description: Были ли срабатывания guardrails
+        tags:
+          type: array
+          items:
+            type: string
+        hypothesis:
+          type: string
+        similarityScore:
+          type: number
+          format: double
+          description: Оценка похожести (0–1), чем выше — тем более похож
+        matchReasons:
+          type: array
+          description: Причины совпадения (по каким признакам найден как похожий)
+          example:
+            - SAME_FLAG_KEY
+            - SAME_PRIMARY_METRIC
+            - SIMILAR_METRICS
+            - SIMILAR_CONFLICT_DOMAINS
+            - SIMILAR_GUARDRAILS
+            - SAME_TARGETING_RULE
+            - SIMILAR_AUDIENCE_PERCENTAGE
+            - SIMILAR_VARIANT_STRUCTURE
+          items:
+            type: string
+
+    # ── Notification schemas ──────────────────────────────────────
+
+    NotificationChannelType:
+      type: string
+      description: |
+        Тип канала доставки уведомлений.
+        TELEGRAM — бот Telegram.
+        SLACK — входящий вебхук Slack.
+      enum: [ TELEGRAM, SLACK ]
+      example: TELEGRAM
+
+    NotificationTriggerEvent:
+      type: string
+      description: |
+        Тип события-триггера для уведомления.
+        Жизненный цикл: EXPERIMENT_STARTED, EXPERIMENT_PAUSED, EXPERIMENT_RESUMED, EXPERIMENT_COMPLETED, EXPERIMENT_ARCHIVED, EXPERIMENT_SUBMITTED_FOR_REVIEW, EXPERIMENT_APPROVED, EXPERIMENT_REJECTED, EXPERIMENT_CHANGES_REQUESTED.
+        Guardrails: GUARDRAIL_TRIGGERED.
+        Данные/качество: HIGH_REJECTION_RATE (доля отклонённых событий превысила порог — интеграция продукта сломана или схема событий изменилась).
+      enum:
+        - EXPERIMENT_STARTED
+        - EXPERIMENT_PAUSED
+        - EXPERIMENT_RESUMED
+        - EXPERIMENT_COMPLETED
+        - EXPERIMENT_ARCHIVED
+        - EXPERIMENT_SUBMITTED_FOR_REVIEW
+        - EXPERIMENT_APPROVED
+        - EXPERIMENT_REJECTED
+        - EXPERIMENT_CHANGES_REQUESTED
+        - GUARDRAIL_TRIGGERED
+        - HIGH_REJECTION_RATE
+      example: GUARDRAIL_TRIGGERED
+
+    NotificationDeliveryStatus:
+      type: string
+      description: |
+        Статус доставки уведомления.
+        SENT — успешно отправлено.
+        FAILED — ошибка при отправке.
+        RATE_LIMITED — пропущено из-за ограничения частоты (rate limit).
+      enum: [ SENT, FAILED, RATE_LIMITED ]
+      example: SENT
+
+    NotificationChannelConfig:
+      type: object
+      description: |
+        Конфигурация канала зависит от типа:
+        - TELEGRAM: botToken (токен бота), chatId (идентификатор чата).
+        - SLACK: webhookUrl (URL входящего вебхука).
+      properties:
+        botToken:
+          type: string
+          description: Токен бота Telegram (обязательно для TELEGRAM)
+          example: "123456:ABC-DEF1234"
+        chatId:
+          type: string
+          description: Идентификатор чата Telegram (обязательно для TELEGRAM)
+          example: "-1001234567890"
+        webhookUrl:
+          type: string
+          description: URL входящего вебхука Slack (обязательно для SLACK)
+          example: "https://hooks.slack.com/services/T00/B00/xxx"
+
+    CreateNotificationChannelRequest:
+      type: object
+      required: [ name, channelType, config ]
+      properties:
+        name:
+          type: string
+          description: Человекочитаемое название канала
+          example: Команда checkout — Telegram
+        channelType:
+          allOf:
+            - $ref: '#/components/schemas/NotificationChannelType'
+          example: TELEGRAM
+        config:
+          $ref: '#/components/schemas/NotificationChannelConfig'
+
+    UpdateNotificationChannelRequest:
+      type: object
+      description: Обновление канала. Все поля опциональны — передаются только изменяемые.
+      properties:
+        name:
+          type: string
+          example: Команда checkout — Telegram (обновлено)
+        config:
+          $ref: '#/components/schemas/NotificationChannelConfig'
+        enabled:
+          type: boolean
+          description: Включён/выключен канал
+          example: true
+
+    NotificationChannel:
+      type: object
+      required: [ id, name, channelType, enabled, createdAt, updatedAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        channelType:
+          $ref: '#/components/schemas/NotificationChannelType'
+        enabled:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    NotificationChannelPage:
+      type: object
+      required: [ content, page, size, totalElements, totalPages ]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationChannel'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    TestNotificationResponse:
+      type: object
+      required: [ success, message ]
+      properties:
+        success:
+          type: boolean
+          description: Удалось ли отправить тестовое уведомление
+        message:
+          type: string
+          description: Описание результата (успех или причина ошибки)
+
+    # ── Notification Rule schemas ─────────────────────────────────
+
+    CreateNotificationRuleRequest:
+      type: object
+      required: [ name, triggerEvents, channelIds ]
+      properties:
+        name:
+          type: string
+          description: Человекочитаемое название правила
+          example: Guardrail-алерты в Telegram
+        triggerEvents:
+          type: array
+          description: Список типов событий-триггеров, на которые срабатывает правило
+          minItems: 1
+          example:
+            - GUARDRAIL_TRIGGERED
+            - EXPERIMENT_PAUSED
+          items:
+            $ref: '#/components/schemas/NotificationTriggerEvent'
+        experimentId:
+          type: string
+          format: uuid
+          description: Фильтр по конкретному эксперименту (опционально, если не задан — все эксперименты)
+        flagKey:
+          type: string
+          description: Фильтр по ключу флага (опционально)
+          example: checkout.button_color
+        ownerUserId:
+          type: string
+          format: uuid
+          description: Фильтр по владельцу/создателю эксперимента (опционально)
+        metricKeys:
+          type: array
+          description: |
+            Фильтр по ключам метрик (опционально). Применяется к триггерам GUARDRAIL_TRIGGERED —
+            уведомление отправляется только если metricKey сработавшего guardrail входит в этот список.
+            Если не задан — все метрики.
+          example:
+            - error_rate
+            - p95_latency
+          items:
+            type: string
+        channelIds:
+          type: array
+          description: Каналы, в которые отправляются уведомления
+          minItems: 1
+          example:
+            - 11111111-1111-1111-1111-111111111111
+          items:
+            type: string
+            format: uuid
+        rateLimitSeconds:
+          type: integer
+          format: int64
+          minimum: 0
+          description: |
+            Минимальный интервал между уведомлениями (в секундах) для одного и того же кортежа (ruleId, experimentId, triggerEvent).
+            В пределах окна повторные срабатывания получают статус RATE_LIMITED и не отправляются. 0 — без ограничения.
+          example: 300
+        groupingWindowSeconds:
+          type: integer
+          format: int64
+          minimum: 0
+          description: |
+            Окно группировки (в секундах). Уведомления, накопленные за это окно, объединяются в одно сводное сообщение.
+            0 — без группировки, каждое событие отправляется отдельно.
+          example: 60
+        messageTemplate:
+          type: string
+          description: |
+            Шаблон сообщения (опционально). Если не задан — используется шаблон по умолчанию.
+            Поддерживаемые плейсхолдеры:
+            {{experimentName}}, {{experimentId}}, {{flagKey}}, {{status}}, {{metricKey}},
+            {{actualValue}}, {{threshold}}, {{windowSeconds}}, {{rejectedCount}},
+            {{totalCount}}, {{rejectionRate}}, {{triggeredAt}}, {{triggerEvent}}.
+            Любой другой плейсхолдер приводит к ошибке 400.
+          example: "Эксперимент {{experimentName}}: guardrail {{metricKey}} сработал ({{actualValue}} > {{threshold}})"
+
+    UpdateNotificationRuleRequest:
+      type: object
+      description: Обновление правила. Все поля опциональны — передаются только изменяемые.
+      properties:
+        name:
+          type: string
+          example: Guardrail-алерты (обновлено)
+        triggerEvents:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationTriggerEvent'
+        experimentId:
+          type: string
+          format: uuid
+        flagKey:
+          type: string
+        ownerUserId:
+          type: string
+          format: uuid
+        metricKeys:
+          type: array
+          items:
+            type: string
+        channelIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        rateLimitSeconds:
+          type: integer
+          format: int64
+          minimum: 0
+        groupingWindowSeconds:
+          type: integer
+          format: int64
+          minimum: 0
+        messageTemplate:
+          type: string
+          description: |
+            Кастомный шаблон сообщения.
+            Поддерживаемые плейсхолдеры:
+            {{experimentName}}, {{experimentId}}, {{flagKey}}, {{status}}, {{metricKey}},
+            {{actualValue}}, {{threshold}}, {{windowSeconds}}, {{rejectedCount}},
+            {{totalCount}}, {{rejectionRate}}, {{triggeredAt}}, {{triggerEvent}}.
+            Любой другой плейсхолдер приводит к ошибке 400.
+        enabled:
+          type: boolean
+          description: Включено/выключено правило
+          example: true
+
+    NotificationRule:
+      type: object
+      required: [ id, name, triggerEvents, channelIds, enabled, createdAt, updatedAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        triggerEvents:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationTriggerEvent'
+        experimentId:
+          type: string
+          format: uuid
+        flagKey:
+          type: string
+        ownerUserId:
+          type: string
+          format: uuid
+        metricKeys:
+          type: array
+          items:
+            type: string
+        channelIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        rateLimitSeconds:
+          type: integer
+          format: int64
+        groupingWindowSeconds:
+          type: integer
+          format: int64
+        messageTemplate:
+          type: string
+          description: |
+            Кастомный шаблон сообщения.
+            Поддерживаемые плейсхолдеры:
+            {{experimentName}}, {{experimentId}}, {{flagKey}}, {{status}}, {{metricKey}},
+            {{actualValue}}, {{threshold}}, {{windowSeconds}}, {{rejectedCount}},
+            {{totalCount}}, {{rejectionRate}}, {{triggeredAt}}, {{triggerEvent}}.
+        enabled:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    NotificationRulePage:
+      type: object
+      required: [ content, page, size, totalElements, totalPages ]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationRule'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean
+
+    # ── Notification History schemas ──────────────────────────────
+
+    Notification:
+      type: object
+      required: [ id, ruleId, channelId, channelType, triggerEvent, message, status, createdAt ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        ruleId:
+          type: string
+          format: uuid
+          description: Идентификатор правила, по которому отправлено уведомление
+        channelId:
+          type: string
+          format: uuid
+          description: Идентификатор канала доставки
+        channelType:
+          $ref: '#/components/schemas/NotificationChannelType'
+        triggerEvent:
+          $ref: '#/components/schemas/NotificationTriggerEvent'
+        experimentId:
+          type: string
+          format: uuid
+          description: Идентификатор эксперимента (если уведомление связано с конкретным экспериментом)
+        experimentName:
+          type: string
+          description: Название эксперимента (для удобства чтения)
+        message:
+          type: string
+          description: Текст отправленного уведомления
+        status:
+          $ref: '#/components/schemas/NotificationDeliveryStatus'
+        errorDetails:
+          type: string
+          description: Подробности ошибки (при status = FAILED)
+        createdAt:
+          type: string
+          format: date-time
+
+    NotificationPage:
+      type: object
+      required: [ content, page, size, totalElements, totalPages ]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+        page:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        hasNext:
+          type: boolean

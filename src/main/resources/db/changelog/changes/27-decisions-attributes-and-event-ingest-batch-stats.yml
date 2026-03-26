@@ -1,0 +1,57 @@
+databaseChangeLog:
+  - changeSet:
+      id: 27-decisions-attributes-and-event-ingest-batch-stats
+      author: Neruxov
+      changes:
+        - addColumn:
+            tableName: decisions
+            columns:
+              - column:
+                  name: attributes
+                  type: jsonb
+                  constraints:
+                    nullable: true
+        - sql:
+            sql: CREATE INDEX idx_decisions_attributes_gin ON decisions USING GIN (attributes jsonb_path_ops);
+        - createTable:
+            tableName: event_ingest_batch_stats
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: batch_timestamp
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: accepted_count
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: duplicate_count
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rejected_count
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: event_ingest_batch_stats
+            indexName: idx_event_ingest_batch_stats_experiment_ts
+            columns:
+              - column:
+                  name: experiment_id
+              - column:
+                  name: batch_timestamp

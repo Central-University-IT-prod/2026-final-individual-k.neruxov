@@ -1,0 +1,12 @@
+{
+  "id": "<uuid>",
+  "key": "demo.metric.archive.395c2740",
+  "name": "demo.metric.archive.395c2740",
+  "status": "ARCHIVED",
+  "aggregation": "COUNT",
+  "eventTypeKey": "demo.evt.main.395c2740",
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "description": null,
+  "aggregationOptions": null
+}

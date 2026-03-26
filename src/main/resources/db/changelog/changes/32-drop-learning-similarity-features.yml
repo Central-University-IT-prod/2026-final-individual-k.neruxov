@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 32-drop-learning-similarity-features
+      author: Neruxov
+      preConditions:
+        onFail: MARK_RAN
+        tableExists:
+          tableName: learning_similarity_features
+      changes:
+        - dropTable:
+            tableName: learning_similarity_features

@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 5-experiment-versions
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: experiment_versions
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_experiment_versions_experiment_id
+                    references: experiments(id)
+              - column:
+                  name: version
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: snapshot
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: experiment_versions
+            constraintName: uq_experiment_versions_experiment_version
+            columnNames: experiment_id, version
+        - createIndex:
+            tableName: experiment_versions
+            indexName: idx_experiment_versions_experiment_id
+            columns:
+              - column:
+                  name: experiment_id

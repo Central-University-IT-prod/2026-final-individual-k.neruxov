@@ -1,0 +1,78 @@
+databaseChangeLog:
+  - changeSet:
+      id: 17-events
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: events
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: event_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: event_type_key
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: decision_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: subject_id
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: timestamp
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: properties
+                  type: jsonb
+                  constraints:
+                    nullable: true
+              - column:
+                  name: attributed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: events
+            constraintName: uq_events_event_id
+            columnNames: event_id
+        - createIndex:
+            tableName: events
+            indexName: idx_events_decision_id
+            columns:
+              - column:
+                  name: decision_id
+        - createIndex:
+            tableName: events
+            indexName: idx_events_subject_id
+            columns:
+              - column:
+                  name: subject_id
+        - createIndex:
+            tableName: events
+            indexName: idx_events_event_type_key
+            columns:
+              - column:
+                  name: event_type_key

@@ -1,0 +1,60 @@
+databaseChangeLog:
+  - changeSet:
+      id: 10-guardrail-triggers
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: guardrail_triggers
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_guardrail_triggers_experiment_id
+                    references: experiments(id)
+              - column:
+                  name: metric_key
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: threshold
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+              - column:
+                  name: window_seconds
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: action
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: actual_value
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+              - column:
+                  name: triggered_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: guardrail_triggers
+            indexName: idx_guardrail_triggers_exp_triggered_at
+            columns:
+              - column:
+                  name: experiment_id
+              - column:
+                  name: triggered_at

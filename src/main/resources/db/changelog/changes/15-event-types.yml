@@ -1,0 +1,70 @@
+databaseChangeLog:
+  - changeSet:
+      id: 15-event-types
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: event_types
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: key
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: event_kind
+                  type: VARCHAR(50)
+                  defaultValue: BUSINESS
+                  constraints:
+                    nullable: false
+              - column:
+                  name: requires_exposure
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: event_types
+            indexName: idx_event_types_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: event_types
+            indexName: idx_event_types_event_kind
+            columns:
+              - column:
+                  name: event_kind

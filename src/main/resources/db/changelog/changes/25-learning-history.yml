@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 25-learning-history
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: learning_history
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: learning_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_learning_history_learning_id
+                    references: learnings(id)
+                    deleteCascade: true
+              - column:
+                  name: edited_by_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: edited_by_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: changed_fields
+                  type: jsonb
+                  defaultValueComputed: "'[]'::jsonb"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: edited_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: learning_history
+            indexName: idx_learning_history_learning_id_edited_at
+            columns:
+              - column:
+                  name: learning_id
+              - column:
+                  name: edited_at

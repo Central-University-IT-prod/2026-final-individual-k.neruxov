@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 35-drop-unused-indexes
+      author: Neruxov
+      changes:
+        - dropIndex:
+            tableName: events
+            indexName: idx_events_subject_id
+        - dropIndex:
+            tableName: decisions
+            indexName: idx_decisions_subject_id
+        - dropIndex:
+            tableName: decisions
+            indexName: idx_decisions_attributes_gin

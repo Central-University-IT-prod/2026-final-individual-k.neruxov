@@ -1,0 +1,4 @@
+{
+  "message": "Sum of variant weights must equal 1",
+  "httpCode": 400
+}

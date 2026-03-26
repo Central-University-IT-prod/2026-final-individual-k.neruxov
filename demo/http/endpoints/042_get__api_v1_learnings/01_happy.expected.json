@@ -1,0 +1,90 @@
+{
+  "content": [
+    {
+      "id": "<uuid>",
+      "experimentId": "<uuid>",
+      "experimentName": "exp-learning-395c2740",
+      "flagKey": "demo.flag.learning.395c2740",
+      "outcome": "NO_EFFECT",
+      "hypothesis": "initial hypothesis",
+      "notes": "updated notes",
+      "createdById": "<uuid>",
+      "version": 2,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "outcomeComment": "done",
+      "winnerVariantName": null,
+      "primaryMetricKey": null,
+      "targetingRule": null,
+      "guardrails": [],
+      "hadGuardrailTriggers": false,
+      "tags": [
+        "demo",
+        "checkout"
+      ],
+      "reportLink": null,
+      "ticketLink": null,
+      "updatedById": "<uuid>"
+    },
+    {
+      "id": "<uuid>",
+      "experimentId": "<uuid>",
+      "experimentName": "exp-learning-6d31978f",
+      "flagKey": "demo.flag.learning.6d31978f",
+      "outcome": "NO_EFFECT",
+      "hypothesis": "initial hypothesis",
+      "notes": "updated notes",
+      "createdById": "<uuid>",
+      "version": 2,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "outcomeComment": "done",
+      "winnerVariantName": null,
+      "primaryMetricKey": null,
+      "targetingRule": null,
+      "guardrails": [],
+      "hadGuardrailTriggers": false,
+      "tags": [
+        "demo",
+        "checkout"
+      ],
+      "reportLink": null,
+      "ticketLink": null,
+      "updatedById": "<uuid>"
+    },
+    {
+      "id": "<uuid>",
+      "experimentId": "<uuid>",
+      "experimentName": "exp-old-1771330637",
+      "flagKey": "flag_old_1771330637",
+      "outcome": "NO_EFFECT",
+      "hypothesis": "hell fuck idk",
+      "notes": "i have no idea",
+      "createdById": "<uuid>",
+      "version": 1,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "outcomeComment": "manual smoke completion",
+      "winnerVariantName": null,
+      "primaryMetricKey": null,
+      "targetingRule": null,
+      "guardrails": [],
+      "hadGuardrailTriggers": false,
+      "tags": [
+        "shit",
+        "fuck",
+        "dip",
+        "ship",
+        "derek"
+      ],
+      "reportLink": "https://penis.xyz",
+      "ticketLink": "JIRA-12312",
+      "updatedById": null
+    }
+  ],
+  "page": 0,
+  "totalElements": 3,
+  "totalPages": 1,
+  "size": 20,
+  "hasNext": false
+}

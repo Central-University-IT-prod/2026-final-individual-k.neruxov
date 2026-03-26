@@ -1,0 +1,103 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2-experiments-schema
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: experiments
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: flag_key
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: audience_percentage
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+              - column:
+                  name: targeting_rule
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: primary_metric_key
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: metric_keys
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: outcome
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: outcome_comment
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: winner_variant_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: created_by_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: experiments
+            indexName: idx_experiments_flag_key
+            columns:
+              - column:
+                  name: flag_key
+        - createIndex:
+            tableName: experiments
+            indexName: idx_experiments_status
+            columns:
+              - column:
+                  name: status

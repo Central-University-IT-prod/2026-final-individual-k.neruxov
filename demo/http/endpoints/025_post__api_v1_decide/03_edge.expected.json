@@ -1,0 +1,11 @@
+{
+  "results": [
+    {
+      "flagKey": "demo.flag.decide.395c2740",
+      "value": "treatment",
+      "decisionId": "<uuid>",
+      "experimentId": "<uuid>",
+      "variantName": "treatment"
+    }
+  ]
+}

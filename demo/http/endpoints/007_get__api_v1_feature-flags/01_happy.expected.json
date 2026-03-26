@@ -1,0 +1,189 @@
+{
+  "content": [
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "valueType": "STRING",
+      "defaultValue": "green",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "slice4 check"
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "valueType": "STRING",
+      "defaultValue": "green",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "slice4 check"
+    },
+    {
+      "id": "<uuid>",
+      "key": "flag_old_1771330637",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "exp-old-1771330637 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "flag_new_1771330637",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "exp-new-1771330637 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "flag_stat_1771330637",
+      "valueType": "STRING",
+      "defaultValue": "D",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "exp-stat-1771330637 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "rand_flag1_1771331574",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "rand-exp-1-1771331574 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "rand-exp-2-1771331574 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "rand-exp-3-1771331574 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "least-heavy-1771331574 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "least_light_1771331574",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "least-light-1771331574 flag"
+    },
+    {
+      "id": "<uuid>",
+      "key": "least_tie_old_1771331679",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "least_tie_new_1771331679",
+      "valueType": "BOOLEAN",
+      "defaultValue": false,
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "valueType": "STRING",
+      "defaultValue": "blue",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "smoke"
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "valueType": "STRING",
+      "defaultValue": "blue",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "smoke"
+    },
+    {
+      "id": "<uuid>",
+      "key": "ff.smoke1771365767",
+      "valueType": "STRING",
+      "defaultValue": "default-smoke1771365767",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "smoke"
+    },
+    {
+      "id": "<uuid>",
+      "key": "ff.smoke1771366156",
+      "valueType": "STRING",
+      "defaultValue": "default-smoke1771366156",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "smoke"
+    },
+    {
+      "id": "<uuid>",
+      "key": "",
+      "valueType": "STRING",
+      "defaultValue": "default-smoke1771366218",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "smoke"
+    },
+    {
+      "id": "<uuid>",
+      "key": "",
+      "valueType": "STRING",
+      "defaultValue": "default",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "",
+      "valueType": "STRING",
+      "defaultValue": "default",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "",
+      "valueType": "STRING",
+      "defaultValue": "default",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null
+    }
+  ],
+  "page": 0,
+  "totalElements": 3073,
+  "totalPages": 154,
+  "size": 20,
+  "hasNext": true
+}

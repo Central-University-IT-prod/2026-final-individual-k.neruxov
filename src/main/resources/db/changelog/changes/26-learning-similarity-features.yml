@@ -1,0 +1,108 @@
+databaseChangeLog:
+  - changeSet:
+      id: 26-learning-similarity-features
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: learning_similarity_features
+            columns:
+              - column:
+                  name: learning_id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    foreignKeyName: fk_learning_similarity_features_learning_id
+                    references: learnings(id)
+                    deleteCascade: true
+              - column:
+                  name: flag_key_lower
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tags
+                  type: text[]
+                  constraints:
+                    nullable: false
+              - column:
+                  name: metric_keys
+                  type: text[]
+                  constraints:
+                    nullable: false
+              - column:
+                  name: variant_signature
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - sql:
+            sql: CREATE INDEX idx_learning_similarity_features_flag_key_lower ON learning_similarity_features(flag_key_lower);
+        - sql:
+            sql: CREATE INDEX idx_learning_similarity_features_tags ON learning_similarity_features USING GIN(tags);
+        - sql:
+            sql: CREATE INDEX idx_learning_similarity_features_metric_keys ON learning_similarity_features USING GIN(metric_keys);
+        - sql:
+            sql: CREATE INDEX idx_learning_similarity_features_variant_signature ON learning_similarity_features(variant_signature);
+        - sql:
+            sql: |
+              INSERT INTO learning_similarity_features (
+                  learning_id,
+                  flag_key_lower,
+                  tags,
+                  metric_keys,
+                  variant_signature,
+                  updated_at
+              )
+              WITH variant_signature AS (
+                  SELECT
+                      v.experiment_id,
+                      COUNT(*) AS variant_count,
+                      COUNT(*) FILTER (WHERE v.is_control) AS control_count,
+                      COALESCE(
+                          ARRAY_AGG(ROUND(v.weight * 1000)::int ORDER BY ROUND(v.weight * 1000)::int),
+                          '{}'::int[]
+                      ) AS sorted_weights
+                  FROM experiment_variants v
+                  GROUP BY v.experiment_id
+              )
+              SELECT
+                  l.id,
+                  LOWER(e.flag_key),
+                  COALESCE(
+                      (
+                          SELECT ARRAY_AGG(DISTINCT LOWER(tag_value) ORDER BY LOWER(tag_value))
+                          FROM jsonb_array_elements_text(l.tags) AS t(tag_value)
+                      ),
+                      '{}'::text[]
+                  ),
+                  COALESCE(
+                      (
+                          SELECT ARRAY_AGG(DISTINCT LOWER(TRIM(metric_value)) ORDER BY LOWER(TRIM(metric_value)))
+                          FROM regexp_split_to_table(CONCAT_WS(',', e.metric_keys, e.primary_metric_key), ',') AS metric_value
+                          WHERE TRIM(metric_value) <> ''
+                      ),
+                      '{}'::text[]
+                  ),
+                  CONCAT(
+                      vs.variant_count,
+                      ':',
+                      vs.control_count,
+                      ':',
+                      COALESCE(array_to_string(vs.sorted_weights, ','), '')
+                  ),
+                  CURRENT_TIMESTAMP
+              FROM learnings l
+              JOIN experiments e ON e.id = l.experiment_id
+              JOIN variant_signature vs ON vs.experiment_id = e.id
+              ON CONFLICT (learning_id) DO UPDATE SET
+                  flag_key_lower = EXCLUDED.flag_key_lower,
+                  tags = EXCLUDED.tags,
+                  metric_keys = EXCLUDED.metric_keys,
+                  variant_signature = EXCLUDED.variant_signature,
+                  updated_at = CURRENT_TIMESTAMP;

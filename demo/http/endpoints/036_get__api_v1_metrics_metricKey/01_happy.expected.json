@@ -1,0 +1,12 @@
+{
+  "id": "<uuid>",
+  "key": "demo.metric.main.395c2740",
+  "name": "demo.metric.main.395c2740",
+  "status": "ACTIVE",
+  "aggregation": "COUNT",
+  "eventTypeKey": "demo.evt.main.395c2740",
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "description": null,
+  "aggregationOptions": null
+}

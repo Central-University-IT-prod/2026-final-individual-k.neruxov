@@ -1,0 +1,9 @@
+{
+  "id": "<uuid>",
+  "key": "demo.flag.main.395c2740",
+  "valueType": "STRING",
+  "defaultValue": "patched-default",
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "description": "demo"
+}

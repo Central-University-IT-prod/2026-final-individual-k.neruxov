@@ -1,0 +1,4 @@
+{
+  "message": "Event type with key 'demo.evt.create.395c2740' already exists",
+  "httpCode": 409
+}

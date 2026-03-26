@@ -1,0 +1,305 @@
+{
+  "content": [
+    {
+      "id": "<uuid>",
+      "key": "smoke.metric.count.smoke1771365521",
+      "name": "Count",
+      "status": "ACTIVE",
+      "aggregation": "COUNT",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Count",
+      "status": "ACTIVE",
+      "aggregation": "COUNT",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Count",
+      "status": "ACTIVE",
+      "aggregation": "COUNT",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Sum",
+      "status": "ACTIVE",
+      "aggregation": "SUM",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Average",
+      "status": "ACTIVE",
+      "aggregation": "AVERAGE",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Ratio",
+      "status": "ACTIVE",
+      "aggregation": "RATIO",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": null,
+        "percentileValue": null,
+        "denominatorEventTypeKey": "<jwt_token>"
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "P95",
+      "status": "ACTIVE",
+      "aggregation": "PERCENTILE",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": 95.0,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Count",
+      "status": "ACTIVE",
+      "aggregation": "COUNT",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Sum",
+      "status": "ACTIVE",
+      "aggregation": "SUM",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Average",
+      "status": "ACTIVE",
+      "aggregation": "AVERAGE",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Ratio",
+      "status": "ACTIVE",
+      "aggregation": "RATIO",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": null,
+        "percentileValue": null,
+        "denominatorEventTypeKey": "<jwt_token>"
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "P95",
+      "status": "ACTIVE",
+      "aggregation": "PERCENTILE",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": 95.0,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Count",
+      "status": "ACTIVE",
+      "aggregation": "COUNT",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Sum",
+      "status": "ACTIVE",
+      "aggregation": "SUM",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Avg",
+      "status": "ACTIVE",
+      "aggregation": "AVERAGE",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Ratio",
+      "status": "ACTIVE",
+      "aggregation": "RATIO",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": null,
+        "percentileValue": null,
+        "denominatorEventTypeKey": "<jwt_token>"
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "P95",
+      "status": "ACTIVE",
+      "aggregation": "PERCENTILE",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": 95.0,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Count",
+      "status": "ACTIVE",
+      "aggregation": "COUNT",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": null
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Sum",
+      "status": "ACTIVE",
+      "aggregation": "SUM",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    },
+    {
+      "id": "<uuid>",
+      "key": "<jwt_token>",
+      "name": "Avg",
+      "status": "ACTIVE",
+      "aggregation": "AVERAGE",
+      "eventTypeKey": "<jwt_token>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "aggregationOptions": {
+        "fieldName": "revenue",
+        "percentileValue": null,
+        "denominatorEventTypeKey": null
+      }
+    }
+  ],
+  "page": 0,
+  "totalElements": 77,
+  "totalPages": 4,
+  "size": 20,
+  "hasNext": true
+}

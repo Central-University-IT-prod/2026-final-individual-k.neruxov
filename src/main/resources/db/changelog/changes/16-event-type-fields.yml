@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 16-event-type-fields
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: event_type_fields
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: event_type_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_event_type_fields_event_type_id
+                    references: event_types(id)
+              - column:
+                  name: name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: field_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: event_type_fields
+            indexName: idx_event_type_fields_event_type_id
+            columns:
+              - column:
+                  name: event_type_id
+        - addUniqueConstraint:
+            tableName: event_type_fields
+            constraintName: uq_event_type_fields_event_type_name
+            columnNames: event_type_id, name

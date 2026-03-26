@@ -1,0 +1,4 @@
+{
+  "message": "events size must be between 1 and 1000",
+  "httpCode": 400
+}

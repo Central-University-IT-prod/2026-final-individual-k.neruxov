@@ -1,0 +1,760 @@
+{
+  "content": [
+    {
+      "id": "<uuid>",
+      "flagKey": "bench.flag",
+      "name": "Benchmark Segment Report",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "A",
+          "value": "\"A\"",
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "B",
+          "value": "\"B\"",
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "bench",
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "slice4 exp 177132381624060",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 0.2,
+      "variants": [
+        {
+          "name": "A",
+          "value": "blue",
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "B",
+          "value": "red",
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "manual verification",
+      "targetingRule": "country == 'US'",
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "slice4 exp 177132394621825",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 0.2,
+      "variants": [
+        {
+          "name": "A",
+          "value": "blue",
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "B",
+          "value": "red",
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "manual verification",
+      "targetingRule": "country == 'US'",
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "Checkout Flow Optimization Seed",
+      "status": "RUNNING",
+      "version": 7,
+      "audiencePercentage": 100.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": "{\"checkoutFlow\":\"legacy\",\"buttonColor\":\"blue\"}",
+          "weight": 50.0,
+          "isControl": true
+        },
+        {
+          "name": "treatment_a",
+          "value": "{\"checkoutFlow\":\"one_page\",\"buttonColor\":\"green\"}",
+          "weight": 30.0,
+          "isControl": false
+        },
+        {
+          "name": "treatment_b",
+          "value": "{\"checkoutFlow\":\"progressive\",\"buttonColor\":\"orange\"}",
+          "weight": 20.0,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "Realistic synthetic dataset for report demos (segments, metrics, time series, data quality).",
+      "targetingRule": "country IN ['US','DE','GB'] AND platform IN ['ios','android','web']",
+      "primaryMetricKey": "seed_m_purchase_to_cart_ratio",
+      "metricKeys": [
+        "seed_m_avg_order_value",
+        "seed_m_exposure_count",
+        "seed_m_p95_latency",
+        "seed_m_revenue_sum"
+      ],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "Perf experiment 1",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": false,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "Seeded for decide endpoint load testing",
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "Perf experiment 2",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": false,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "Seeded for decide endpoint load testing",
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "Perf experiment 3",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": false,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "Seeded for decide endpoint load testing",
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "Perf experiment 4",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": false,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "Seeded for decide endpoint load testing",
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "Perf experiment 5",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": false,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "Seeded for decide endpoint load testing",
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "<jwt_token>",
+      "name": "Perf experiment 6",
+      "status": "RUNNING",
+      "version": 1,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": false,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": "Seeded for decide endpoint load testing",
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "flag_new_1771330637",
+      "name": "exp-new-1771330637",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "flag_old_1771330637",
+      "name": "exp-old-1771330637",
+      "status": "COMPLETED",
+      "version": 5,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": "NO_EFFECT",
+      "outcomeComment": "manual smoke completion",
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "flag_stat_1771330637",
+      "name": "exp-stat-1771330637",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "A",
+          "value": "A",
+          "weight": 0.8,
+          "isControl": true
+        },
+        {
+          "name": "B",
+          "value": "B",
+          "weight": 0.2,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "rand_flag1_1771331574",
+      "name": "rand-exp-1-1771331574",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "",
+      "name": "rand-exp-2-1771331574",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "",
+      "name": "rand-exp-3-1771331574",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "",
+      "name": "least-heavy-1771331574",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "least_light_1771331574",
+      "name": "least-light-1771331574",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "least_tie_old_1771331679",
+      "name": "least-tie-old",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    },
+    {
+      "id": "<uuid>",
+      "flagKey": "least_tie_new_1771331679",
+      "name": "least-tie-new",
+      "status": "RUNNING",
+      "version": 4,
+      "audiencePercentage": 1.0,
+      "variants": [
+        {
+          "name": "control",
+          "value": true,
+          "weight": 0.5,
+          "isControl": true
+        },
+        {
+          "name": "treatment",
+          "value": true,
+          "weight": 0.5,
+          "isControl": false
+        }
+      ],
+      "createdById": "<uuid>",
+      "createdAt": "<timestamp>",
+      "updatedAt": "<timestamp>",
+      "description": null,
+      "targetingRule": null,
+      "primaryMetricKey": null,
+      "metricKeys": [],
+      "guardrails": [],
+      "conflictDomains": null,
+      "conflictPolicy": null,
+      "conflictPriority": null,
+      "conflictBid": null,
+      "outcome": null,
+      "outcomeComment": null,
+      "winnerVariantName": null
+    }
+  ],
+  "page": 0,
+  "totalElements": 3067,
+  "totalPages": 154,
+  "size": 20,
+  "hasNext": true
+}

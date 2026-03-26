@@ -1,0 +1,68 @@
+{
+  "experimentId": "<uuid>",
+  "from": "<timestamp>",
+  "to": "<timestamp>",
+  "interval": "DAY",
+  "totalSubjects": 1,
+  "variantReports": [
+    {
+      "variantName": "control",
+      "isControl": true,
+      "subjectCount": 0,
+      "metrics": [
+        {
+          "metricKey": "demo.metric.main.395c2740",
+          "metricName": "patched metric",
+          "isPrimary": false,
+          "value": 0.0,
+          "timeSeries": [
+            {
+              "timestamp": "<timestamp>",
+              "value": 0.0
+            },
+            {
+              "timestamp": "<timestamp>",
+              "value": 0.0
+            },
+            {
+              "timestamp": "<timestamp>",
+              "value": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variantName": "treatment",
+      "isControl": false,
+      "subjectCount": 1,
+      "metrics": [
+        {
+          "metricKey": "demo.metric.main.395c2740",
+          "metricName": "patched metric",
+          "isPrimary": false,
+          "value": 2.0,
+          "timeSeries": [
+            {
+              "timestamp": "<timestamp>",
+              "value": 0.0
+            },
+            {
+              "timestamp": "<timestamp>",
+              "value": 2.0
+            },
+            {
+              "timestamp": "<timestamp>",
+              "value": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dataQuality": {
+    "rejectedEvents": 0,
+    "duplicateEvents": 2,
+    "healthScore": 50
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "<uuid>",
+  "key": "demo.evt.archive.395c2740",
+  "name": "demo.evt.archive.395c2740",
+  "eventKind": "BUSINESS",
+  "status": "ARCHIVED",
+  "requiresExposure": false,
+  "createdAt": "<timestamp>",
+  "updatedAt": "<timestamp>",
+  "description": null,
+  "requiredFields": []
+}

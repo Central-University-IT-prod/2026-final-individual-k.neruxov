@@ -1,0 +1,4 @@
+{
+  "message": "email must be a well-formed email address",
+  "httpCode": 400
+}

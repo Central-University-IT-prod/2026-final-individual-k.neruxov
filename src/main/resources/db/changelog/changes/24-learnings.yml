@@ -1,0 +1,73 @@
+databaseChangeLog:
+  - changeSet:
+      id: 24-learnings
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: learnings
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_learnings_experiment_id
+                    references: experiments(id)
+              - column:
+                  name: hypothesis
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tags
+                  type: jsonb
+                  defaultValueComputed: "'[]'::jsonb"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: report_link
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: ticket_link
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: notes
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_by_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_by_id
+                  type: UUID
+                  constraints:
+                    nullable: true
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: learnings
+            columnNames: experiment_id
+            constraintName: uq_learnings_experiment_id

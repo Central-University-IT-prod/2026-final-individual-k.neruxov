@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 6-experiment-reviews
+      author: Neruxov
+      changes:
+        - createTable:
+            tableName: experiment_reviews
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: experiment_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_experiment_reviews_experiment_id
+                    references: experiments(id)
+              - column:
+                  name: reviewer_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: decision
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comment
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: experiment_reviews
+            indexName: idx_experiment_reviews_experiment_id
+            columns:
+              - column:
+                  name: experiment_id

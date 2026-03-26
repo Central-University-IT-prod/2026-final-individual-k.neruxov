@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 28-experiments-conflict-config
+      author: Neruxov
+      changes:
+        - addColumn:
+            tableName: experiments
+            columns:
+              - column:
+                  name: conflict_domains
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: conflict_policy
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: conflict_priority
+                  type: INT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: conflict_bid
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: true

@@ -1,0 +1,64 @@
+databaseChangeLog:
+  - changeSet:
+      id: 33-learning-versions
+      author: Neruxov
+      changes:
+        - addColumn:
+            tableName: learnings
+            columns:
+              - column:
+                  name: version
+                  type: INT
+                  defaultValueNumeric: 1
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: learning_versions
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: learning_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_learning_versions_learning_id
+                    references: learnings(id)
+                    deleteCascade: true
+              - column:
+                  name: updated_by_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: snapshot
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: learning_versions
+            columnNames: learning_id, version
+            constraintName: uq_learning_versions_learning_version
+        - createIndex:
+            tableName: learning_versions
+            indexName: idx_learning_versions_learning_id
+            columns:
+              - column:
+                  name: learning_id
+        - dropTable:
+            tableName: learning_history
